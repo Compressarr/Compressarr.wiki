@@ -33,30 +33,11 @@ tell similar channels apart.
 
 ## The services, and where to get what they need
 
-- **Generic Webhook** — a general-purpose option for anything not listed by name below. Also
-  fully covers **Zapier**, **Make**, **n8n**, **Node-RED**, and **Home Assistant** automations,
-  since all of those just need a URL to receive a POST request.
-- **Discord** — in Discord, go to a channel's **Edit Channel → Integrations → Webhooks**, create
-  one, and paste its URL in.
-- **Slack** — create an **Incoming Webhook** for your workspace at
-  [api.slack.com/apps](https://api.slack.com/apps) and paste its URL in.
-- **Telegram** — message **@BotFather** on Telegram to create a bot and get a Bot Token. For the
-  Chat ID, message **@userinfobot** to find your own.
-- **Pushover** — create an Application at
-  [pushover.net/apps/build](https://pushover.net/apps/build) for the token, and find your User Key
-  on your Pushover dashboard.
-- **ntfy** — works immediately with the free public `ntfy.sh` server; just make up a Topic name
-  (pick something unique — anyone who knows your topic name can see your notifications too). If
-  you run your own private ntfy server, change the Server URL to point at it instead.
-- **Gotify** — a self-hosted push server (there's no public Gotify service, so this always points
-  at a server you run yourself). Create an Application inside Gotify's own web interface to get
-  the token.
-- **Notifiarr** — built specifically for the Sonarr/Radarr-style ecosystem, and relays into
-  whichever Discord channel your Notifiarr setup is configured for. Find your API key on your
-  Notifiarr account page, and your Discord Channel ID by turning on Developer Mode in Discord and
-  right-clicking the channel.
-- **IFTTT** — create an applet with a "Receive a web request" trigger, then find your Webhooks Key
-  at [ifttt.com/maker_webhooks](https://ifttt.com/maker_webhooks) under Documentation.
+Each service needs something different set up on its own side first (a webhook URL, a bot
+token, an API key). See **[Configuring Notifications](Configuring-Notifications)** for a full
+step-by-step walkthrough for every service — Discord, Generic Webhook (which also covers
+Zapier, Make, n8n, Node-RED, and Home Assistant), Gotify, IFTTT, Notifiarr, ntfy, Pushover,
+Slack, and Telegram.
 
 ## What information actually gets sent
 

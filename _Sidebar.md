@@ -10,6 +10,7 @@
 **Reference**
 - [Settings Reference](Settings-Reference)
 - [Notifications](Notifications)
+- [Configuring Notifications](Configuring-Notifications)
 - [History Page](History-Page)
 - [Backups & Restore](Backups-and-Restore)
 
