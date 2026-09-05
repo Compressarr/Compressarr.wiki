@@ -1,0 +1,35 @@
+# Updating Compressarr
+
+## The automatic indicator
+
+Compressarr checks GitHub once a day for a newer release. If one is available, a small update icon
+quietly appears in the toolbar at the top of every page — you don't need to go looking for it.
+Clicking that icon takes you straight to the new release on GitHub.
+
+## The About page
+
+You can also check manually any time from the **About** page in the sidebar, which also shows
+your current Compressarr version and your installed HandBrakeCLI version.
+
+![The About page, showing version info and Check for Updates buttons](images/about-page.png)
+
+- The top **Check for Updates** button checks for a newer version of Compressarr itself.
+- The second **Check for Updates** button (under HandBrakeCLI) checks whether a newer version of
+  HandBrake is available separately.
+
+## How to actually update
+
+Updating Compressarr uses the exact same steps as installing it the first time:
+
+1. Go to **[Installation](Installation)** and download the newest installer from the
+   [Releases page](https://github.com/MrWizardCT/Compressarr/releases).
+2. Run it, the same way you did originally.
+
+You do **not** need to uninstall the old version first, and you won't lose your Lanes, settings,
+or history — all of that lives outside the installer's own folder, specifically so an update can
+never overwrite it. If you'd like extra peace of mind before updating anyway, take a fresh backup
+first — see **[Backups & Restore](Backups-and-Restore)**.
+
+## What's next
+
+That covers the whole wiki! Head back to **[Home](Home)** any time you need to find a page again.

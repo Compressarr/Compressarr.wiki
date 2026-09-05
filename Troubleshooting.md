@@ -1,0 +1,93 @@
+# Troubleshooting
+
+This page covers the handful of things people most commonly get stuck on, including how to fix a
+queue that's showing something confusing or stuck.
+
+## "The queue looks wrong" — resetting the resume file
+
+Compressarr keeps track of every file it's seen — what's still waiting, what's finished, what
+failed — in a small internal tracking file (this is what lets it pick up where it left off if it's
+restarted mid-run). Very occasionally, especially after a lot of manual reordering, skipping, or
+an interrupted run, this tracking can end up in a confusing state: a file that should be there
+isn't showing up, something looks stuck, or the queue order doesn't match what you'd expect.
+
+**The fix is always the same, and it's completely safe: reset the resume file.**
+
+1. Go to the **Settings** page and scroll down to the **Maintenance** card.
+2. Click **Reset Resume File**.
+
+![The Maintenance card on the Settings page](images/settings-page.png)
+
+This clears out *everything* Compressarr was tracking — files marked Pending, Completed, and
+Error alike. It does **not** touch your actual video files, your Lanes, or any other setting. On
+Compressarr's very next pass, it does a completely fresh scan of every Lane's Input folder from
+scratch, as if starting for the very first time — so anything genuinely still sitting in an Input
+folder gets picked back up automatically, and anything already moved to its destination is simply
+gone from the list (since it's not in Input anymore).
+
+Use this any time the queue is confusing you and you just want a clean slate. It's one of the
+safest troubleshooting steps in the whole app.
+
+## An item shows an "Error" badge
+
+If a file failed to compress for some reason, it shows up in the queue with a red **Error** badge
+instead of the usual New/Resumed one, along with a plain **Remove** button in place of the normal
+controls.
+
+![A queue item showing an Error badge with a Remove button](images/monitor-error-state.png)
+
+Clicking **Remove** only clears the tracked error — it does **not** touch the file itself. The
+file stays exactly where it was, and Compressarr will pick it up again as a brand-new file the
+next time it scans that Lane's Input folder. Check the **[History Page](History-Page)**'s reports,
+or the Recent Log on the Monitor page, for the actual reason the file failed before removing it,
+so you can fix the underlying cause (a bad preset name, an unreachable destination folder, etc.)
+if it's likely to happen again.
+
+## "Windows protected your PC" / "Unknown Publisher" during install
+
+This is expected for a new release from an independent developer and is not a sign anything is
+wrong. See the full explanation on the **[Installation](Installation)** page.
+
+## HandBrakeCLI or presets not found
+
+Go to **Settings** and use the **Check/Install** and **Install/Merge Presets** buttons in the
+HandBrake card — see **[First-Time Setup](First-Time-Setup)** for the full walkthrough. If
+Check/Install can't find an existing HandBrake install automatically, it can download a fresh copy
+for you instead.
+
+## Nothing happens when I drop a file in
+
+A few things to check, in order:
+
+1. Is **monitoring actually turned on**? Check the top of the Monitor page.
+2. Is the file a video type Compressarr is watching for? Check **Video extensions** in Settings
+   under Processing (`mkv, avi, mp4, mpg, ts, m4v` by default).
+3. Is the file **larger than Minimum size**? A tiny sample clip can be silently skipped if it's
+   under that threshold.
+4. Did you drop it into the right folder? Double-check the Lane's **Input** path on the Lanes page
+   matches where you actually put the file.
+
+If none of that explains it, a **Reset Resume File** (above) is a safe next step.
+
+## Reset Lanes / Clear Configuration
+
+Two more buttons live in the same Maintenance card, for more drastic resets:
+
+- **Reset Lanes** deletes every configured Lane and replaces them with one new, blank Lane. Every
+  other setting is left untouched.
+- **Clear Configuration** resets *everything* — every setting and every Lane — back to
+  Compressarr's built-in defaults.
+
+Both of these **can't be undone** unless you've exported a backup first (see
+**[Backups & Restore](Backups-and-Restore)**) — use them only when you genuinely want to start
+over, not as a general troubleshooting first step.
+
+## Still stuck?
+
+Open an issue on the [GitHub repository](https://github.com/MrWizardCT/Compressarr/issues) with a
+description of what happened — a copy of the relevant part of the Recent Log or an HTML report is
+often the fastest way to get help.
+
+## What's next
+
+See **[Updating Compressarr](Updating-Compressarr)** to keep your install current.
