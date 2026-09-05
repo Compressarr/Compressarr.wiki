@@ -1,0 +1,103 @@
+# Settings Reference
+
+This page explains every card on the **Settings** page. You don't need to change most of these
+from their defaults — Compressarr works well out of the box — but it's useful to know what's here
+when you want to fine-tune something.
+
+Every field in the app also has a small **?** next to it — hover over (or tap) one any time for a
+quick reminder of what it does, right there in the app.
+
+![The full Settings page](images/settings-page.png)
+
+## HandBrake
+
+Covered in detail on the [First-Time Setup](First-Time-Setup) page — this is where you point
+Compressarr at `HandBrakeCLI.exe` and install its presets. **Extra CLI options** lets advanced
+users pass additional command-line flags to every single conversion; leave this blank unless you
+specifically know you need it.
+
+## Processing
+
+Controls *how* files get compressed and handled, across every Lane:
+
+- **Video extensions** — which file types count as "video" and get picked up (e.g. `mkv, avi,
+  mp4, mpg, ts, m4v`). Add more if you use a format not listed.
+- **Minimum size** — skip files smaller than this. Useful for ignoring tiny sample clips or
+  accidentally-grabbed junk files. Pick KB, MB, or GB from the dropdown next to it.
+- **Max files per run** — caps how many files get processed in one pass, so a folder that suddenly
+  fills up with 50 files doesn't try to compress all 50 back-to-back. `0` means no limit.
+- **Original file after convert** — what happens to the *original* file once compression succeeds:
+  keep it, permanently delete it, or send it to the Recycle Bin (recoverable, safer default).
+- **On destination collision** — what to do if a file already exists at the destination:
+  overwrite it, skip the move, or automatically rename the new one.
+- **Write output to same folder as input** — turns off the "move to a Movie/TV library folder"
+  step entirely; compressed files just replace the originals in place.
+- **Move converted files into show/movie folders** — the normal behavior described on the
+  [Understanding Lanes](Understanding-Lanes) page; turning this off leaves finished files sitting
+  in each Lane's Output folder instead.
+- **Clear title metadata** — removes an embedded "title" tag some files have, so your media server
+  reads the filename instead of a possibly wrong/stale embedded title. On by default.
+
+## Logging & Reports
+
+- **Log folder** / **Report folder** — where Compressarr writes its run logs and the HTML reports
+  it generates after each run.
+- **Log/report retention (days)** — old logs and reports older than this are automatically cleaned
+  up (moved to the Recycle Bin, not permanently deleted).
+- **Open report after run** — whether the HTML report pops open automatically: Always, only when
+  there was an error, or Never.
+
+## Monitoring
+
+- **Enable Monitoring at Startup** — automatically starts watching your Lanes the moment
+  Compressarr launches, instead of waiting for you to click Start Monitoring yourself.
+- **Start with Windows (on login)** — launches Compressarr automatically whenever you log into
+  Windows.
+- **Poll interval (seconds)** — how often Compressarr checks your Lanes' Input folders for new
+  files while monitoring is on.
+
+## Post-execution command
+
+An optional program Compressarr runs after each pass finishes — for example, to trigger something
+else in your setup. Most people can leave this blank.
+
+## ...arr Integrations (Sonarr / Radarr)
+
+If you use Sonarr and/or Radarr, Compressarr can tell them a file no longer needs to be monitored
+once it's been compressed — so they don't try to re-download the original, larger version.
+
+- **Enabled** — turns this integration on for that app.
+- **URL** — the web address of your Sonarr or Radarr instance (e.g. `http://localhost:8989` for
+  Sonarr).
+- **API Key** — found inside Sonarr/Radarr itself, under **Settings → General → Security**.
+- **Test Connection** — checks that the URL and API key actually work, right away, instead of only
+  finding out during a real run.
+
+This step is entirely optional — Compressarr works perfectly well without Sonarr or Radarr.
+
+## Backup & Restore / Backups
+
+Two related but different things live here:
+
+- **Export config / Import config** — a manual, one-time download/upload of your *entire*
+  configuration (Lanes, settings, everything) as a single file. Good for a quick backup before
+  making a big change.
+- **Backups** (the card below it) — a fully automatic version of the same idea: Compressarr zips up
+  your setup on a schedule (Folder, Interval, Retention) and lists **Existing backups** you can
+  restore from with one click. See **[Backups & Restore](Backups-and-Restore)** for the full,
+  step-by-step guide, including moving to a brand-new PC.
+
+## Web UI
+
+- **Port** — which network port the browser interface listens on. Only change this if `1212`
+  conflicts with something else on your machine; changing it requires restarting Compressarr.
+
+## Maintenance
+
+A set of "reset" buttons for troubleshooting. Covered in full, with exactly when you'd want to use
+each one, on the **[Troubleshooting](Troubleshooting)** page.
+
+## What's next
+
+If you'd like a message on your phone or in Discord/Slack when a run finishes, see
+**[Notifications](Notifications)** next.
