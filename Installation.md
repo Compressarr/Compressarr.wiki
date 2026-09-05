@@ -15,6 +15,19 @@ single installer includes the base .NET Runtime it depends on too, so there's no
 grab. You likely already have this if you run other ASP.NET Core-based apps or services on this
 machine.
 
+**That page shows three similarly-named downloads — pick carefully:**
+
+| Download | Do you need it? |
+|---|---|
+| **ASP.NET Core Runtime** (x64) | ✅ Yes — this is the one Compressarr needs |
+| .NET Desktop Runtime | ❌ Not enough on its own — easy to grab by mistake since it sounds right for a desktop app |
+| .NET Runtime | ❌ Not enough on its own |
+
+If you install the wrong one, Compressarr will show a "You must install or
+update .NET to run this application" popup on launch, even after a reboot
+— re-running the installer and picking the **ASP.NET Core Runtime** clears
+it up.
+
 ## Step 2 — Download the installer
 
 Go to the [Releases page](https://github.com/MrWizardCT/Compressarr/releases) on GitHub and
