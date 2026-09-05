@@ -9,13 +9,17 @@ you.)
 
 ## Step 1 — Install the .NET 10 runtime (if you don't already have it)
 
-Compressarr needs the **.NET 10 ASP.NET Core Runtime (x64)** installed first. Download it from
-[dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/download/dotnet/10.0/runtime) — that
-single installer includes the base .NET Runtime it depends on too, so there's nothing else to
-grab. You likely already have this if you run other ASP.NET Core-based apps or services on this
-machine.
+Compressarr needs the **.NET 10 ASP.NET Core Runtime (x64)** installed first — that single
+installer includes the base .NET Runtime it depends on too, so there's nothing else to grab. You
+likely already have this if you run other ASP.NET Core-based apps or services on this machine.
 
-**That page shows three similarly-named downloads — pick carefully:**
+**Direct download (recommended — no risk of picking the wrong one):**
+[aspnetcore-runtime-10.0.11-win-x64.exe](https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.11/aspnetcore-runtime-10.0.11-win-x64.exe)
+
+If a newer .NET 10.0.x patch has come out since, that link still works fine — Compressarr just
+needs any 10.0.x. For the latest patch instead, you can go to
+[dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/download/dotnet/10.0/runtime), but
+**that page shows three similarly-named downloads — pick carefully:**
 
 | Download | Do you need it? |
 |---|---|
