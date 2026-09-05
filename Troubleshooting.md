@@ -16,7 +16,10 @@ isn't showing up, something looks stuck, or the queue order doesn't match what y
 1. Go to the **Settings** page and scroll down to the **Maintenance** card.
 2. Click **Reset Resume File**.
 
-![The Maintenance card on the Settings page](images/settings-page.png)
+*(Below is the full Settings page — the Maintenance card with the Reset Resume File button is near
+the bottom, so scroll down within the image to find it.)*
+
+![The full Settings page - Maintenance is the last card, near the bottom](images/settings-page.png)
 
 This clears out *everything* Compressarr was tracking — files marked Pending, Completed, and
 Error alike. It does **not** touch your actual video files, your Lanes, or any other setting. On
