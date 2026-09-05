@@ -51,6 +51,21 @@ if it's likely to happen again.
 This is expected for a new release from an independent developer and is not a sign anything is
 wrong. See the full explanation on the **[Installation](Installation)** page.
 
+## "You must install or update .NET to run this application"
+
+This means the **ASP.NET Core Runtime** isn't installed yet — see the
+**[Installation](Installation)** page's Step 1 for the direct download link. It's easy to
+accidentally grab the **.NET Desktop Runtime** instead, since that sounds like the right choice
+for a desktop app, but Compressarr specifically needs ASP.NET Core Runtime because it hosts its
+own web UI. Installing the correct one and relaunching Compressarr (no reboot needed) clears it
+up.
+
+If you already have the right runtime installed and still see this error right after **upgrading**
+from an older version of Compressarr, just re-download and run the current installer from the
+[Releases page](https://github.com/MrWizardCT/Compressarr/releases) — as of v2.1.1 the installer
+automatically cleans up files left behind by a previous version before installing, which is what
+this specific case turned out to be.
+
 ## HandBrakeCLI or presets not found
 
 Go to **Settings** and use the **Check/Install** and **Install/Merge Presets** buttons in the
