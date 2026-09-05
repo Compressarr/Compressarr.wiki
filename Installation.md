@@ -2,12 +2,20 @@
 
 Compressarr runs on Windows and installs like any normal Windows program - there's a
 "real-looking" installer, it adds a Start Menu shortcut, and it can be uninstalled the normal way
-through Windows Settings. You don't need to install anything else first — Compressarr bundles its
-own copy of .NET, so there's nothing extra to download for the app itself. (You'll still need
-HandBrakeCLI for the actual video compression — the [First-Time Setup](First-Time-Setup) page
-covers that, and Compressarr can even download it for you.)
+through Windows Settings. It does need the .NET 10 runtime already on your machine first — see
+Step 1 below. (You'll still need HandBrakeCLI for the actual video compression — the
+[First-Time Setup](First-Time-Setup) page covers that, and Compressarr can even download it for
+you.)
 
-## Step 1 — Download the installer
+## Step 1 — Install the .NET 10 runtime (if you don't already have it)
+
+Compressarr needs the **.NET 10 ASP.NET Core Runtime (x64)** installed first. Download it from
+[dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/download/dotnet/10.0/runtime) — that
+single installer includes the base .NET Runtime it depends on too, so there's nothing else to
+grab. You likely already have this if you run other ASP.NET Core-based apps or services on this
+machine.
+
+## Step 2 — Download the installer
 
 Go to the [Releases page](https://github.com/MrWizardCT/Compressarr/releases) on GitHub and
 download the newest `Compressarr-Setup-x.x.x.exe` file, under the top release's **Assets** section
@@ -15,7 +23,7 @@ download the newest `Compressarr-Setup-x.x.x.exe` file, under the top release's 
 
 ![The Compressarr Releases page on GitHub](images/github-releases.png)
 
-## Step 2 — Run the installer
+## Step 3 — Run the installer
 
 Double-click the downloaded `.exe` file and follow the on-screen prompts (choose an install
 location, whether to add a desktop icon, etc.) — there's nothing unusual about it.
@@ -39,7 +47,7 @@ If you'd like extra peace of mind before doing that, every Compressarr release i
 scanned by [VirusTotal](https://www.virustotal.com/) — the scan results are linked at the bottom
 of that release's notes on the Releases page, so you can check it yourself independently.
 
-## Step 3 — Launch Compressarr
+## Step 4 — Launch Compressarr
 
 Find **Compressarr** in your Start Menu and open it.
 
