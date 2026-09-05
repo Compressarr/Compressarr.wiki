@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [First-Time Setup](First-Time-Setup)
 - [Understanding Lanes](Understanding-Lanes)
+- [Understanding Presets](Understanding-Presets)
 - [The Monitor Page](The-Monitor-Page)
 
 **Reference**

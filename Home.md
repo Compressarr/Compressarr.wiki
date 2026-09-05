@@ -24,7 +24,8 @@ If this is your first time here, read the pages in this order:
 1. **[Installation](Installation)** — downloading and installing Compressarr
 2. **[First-Time Setup](First-Time-Setup)** — the one-time setup every new install needs
 3. **[Understanding Lanes](Understanding-Lanes)** — telling Compressarr which folders to watch
-4. **[The Monitor Page](The-Monitor-Page)** — starting Compressarr and watching it work
+4. **[Understanding Presets](Understanding-Presets)** — what the two built-in quality presets do
+5. **[The Monitor Page](The-Monitor-Page)** — starting Compressarr and watching it work
 
 Once you're up and running, these pages are here whenever you need them:
 

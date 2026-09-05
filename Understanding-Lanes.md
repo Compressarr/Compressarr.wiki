@@ -39,7 +39,8 @@ the usual `S01E02`-style pattern TV episodes use). Based on that, it picks:
 
 - **Preset** — which HandBrake quality preset to compress it with. TV and Movies can use different
   presets, since a fast-moving cartoon and a big-budget film often compress best with different
-  settings.
+  settings. See **[Understanding Presets](Understanding-Presets)** for what Compressarr's two
+  built-in presets actually do.
 - **Destination path** — the folder the finished file gets moved into once it's done, e.g. your
   media server's actual TV Shows or Movies library folder.
 
