@@ -1,0 +1,17 @@
+**[Home](Home)**
+
+**Getting Started**
+- [Installation](Installation)
+- [First-Time Setup](First-Time-Setup)
+- [Understanding Lanes](Understanding-Lanes)
+- [The Monitor Page](The-Monitor-Page)
+
+**Reference**
+- [Settings Reference](Settings-Reference)
+- [Notifications](Notifications)
+- [History Page](History-Page)
+- [Backups & Restore](Backups-and-Restore)
+
+**Help**
+- [Troubleshooting](Troubleshooting)
+- [Updating Compressarr](Updating-Compressarr)
