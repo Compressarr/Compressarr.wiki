@@ -57,8 +57,8 @@ location, whether to add a desktop icon, etc.) — there's nothing unusual about
 
 ### You may still see a security warning right after a release — this is normal
 
-Compressarr is signed with a real, trusted publisher certificate (Janus Computer Systems, Inc.),
-not a generic self-signed one — so you shouldn't see an "Unknown Publisher" warning. Windows'
+Compressarr is signed with a real, trusted publisher certificate, not a generic self-signed one —
+so you shouldn't see an "Unknown Publisher" warning. Windows'
 reputation system also weighs how many other machines have already run the *exact file* you
 downloaded, though, so a freshly published release can still occasionally trigger a blue "Windows
 protected your PC" screen in its first few days, before that reputation has had time to build.
