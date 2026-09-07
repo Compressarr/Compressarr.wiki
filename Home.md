@@ -17,6 +17,11 @@ This wiki is written for people who are **new to Compressarr** — you don't nee
 about video encoding, command lines, or programming to follow it. Every page includes real
 screenshots of the app so you always know what you should be looking at.
 
+> [!NOTE]
+> Compressarr contains no AI or machine learning at runtime. Movie/TV detection, file matching,
+> and renaming all run on plain, inspectable regex pattern matching — the same deterministic
+> logic every time, nothing generative involved.
+
 ## Where to start
 
 If this is your first time here, read the pages in this order:
