@@ -31,6 +31,29 @@ different Discord servers). Each channel also has its own **Trigger** setting �
 or warning, or Never (kept configured but temporarily disabled) — and a **Name** field so you can
 tell similar channels apart.
 
+## Daily/Weekly Digests
+
+Separate from Trigger above, every channel — and the desktop toast — can also send a periodic
+summary instead of, or alongside, a message after every single run. It reads something like:
+
+> *Compressed 12 files, reducing original size from 45.3 GB to 21.1 GB, saving 53.4% of original
+> size.*
+
+Right on each channel's own row, under its Trigger/Name:
+
+- **Daily** / **Weekly** — independent checkboxes. Turn on one, both, or neither.
+- **at (time)** — what local time each one fires. Daily and Weekly each have their own time.
+- **on (day)** — which day of the week Weekly fires.
+- **Test** — sends a real digest right now, using today's actual numbers rather than a canned
+  message, once for each digest type currently checked (both, if both are checked) — this bypasses
+  the schedule entirely, so you don't have to wait to see what it'll look like.
+- **Save** — same as the channel's own Save button above.
+- **Clear** — unchecks both Daily and Weekly without saving, if you want to back out.
+
+Want digest-only notifications from a channel, with no per-run pings at all? Set its **Trigger**
+to **Never** and turn on Daily and/or Weekly — the two are completely independent, so any
+combination works.
+
 ## The services, and where to get what they need
 
 Each service needs something different set up on its own side first (a webhook URL, a bot
@@ -48,7 +71,8 @@ Every channel receives the same small amount of information: the run number, a s
 The one exception is the **Generic Webhook** and **IFTTT** channels specifically, which also
 include the local file path to that run's HTML report — worth knowing if you're pointing one of
 those two at a third-party service, since that path leaves your computer as plain text. Every
-other channel never includes it.
+other channel never includes it. A digest isn't tied to any single run, so it never includes a
+report path either, regardless of channel type.
 
 ## What's next
 

@@ -26,12 +26,20 @@ At the top of the page, next to the page title, are the main controls:
 
 This card shows what's happening right now: which Lane and file Compressarr is working on, which
 preset it's using, and a live progress bar with percentage, speed (fps), and an estimated time
-remaining. When nothing is being compressed, it simply says "Waiting for files."
+remaining for the current file. When nothing is being compressed, it simply says "Waiting for
+files."
+
+It also shows a **Queue Completion** estimate — how long until the *whole* queue finishes, not
+just the current file — based on real observed encoding speed. It shows "Estimating" until enough
+data exists to calculate from. Choose whether this displays as an absolute date/time or a
+countdown duration like `2d 5h 36m` from the **Queue Completion display** setting on the Settings
+page.
 
 ## In Queue
 
 Below Current Status is the list of files waiting to be compressed, across every Lane, in the
-order Compressarr will actually process them.
+order Compressarr will actually process them. The heading itself always shows a live count, e.g.
+**"4 Files In Queue."**
 
 Each row shows:
 
@@ -40,13 +48,17 @@ Each row shows:
   Lane — the order shown here is exactly the order things will be processed in, regardless of
   which Lane each file belongs to.
 - A colored badge: **New** (never seen before), **Resumed** (Compressarr is picking back up after
-  being interrupted), **Skipped** (see below), or **Error** (the last attempt failed).
+  being interrupted), **Skipped** (see below), **Error** (the last attempt failed), or **Unmatched**
+  (only if FileBot pre-processing is on — FileBot couldn't confidently rename this file, so it was
+  left as-is).
 - The Lane name, filename, and file size.
 - A dropdown showing which preset will be used for that file. You can click it and pick a
   different preset just for that one file, without changing the Lane's overall default.
 - A **⋮** (three-dot) button opening a small menu with:
   - **Skip** — leaves the file in the queue (dimmed, so you can still see it) but Compressarr will
     never actually compress it until you un-skip it from the same menu.
+  - **Move to top** / **Move to bottom** — jumps the file to the very front or back of the whole
+    combined queue (across every Lane), a faster alternative to dragging it a long distance by hand.
   - **Use Lane Preset** — only shown if you've picked a custom preset for that file; resets it back
     to the Lane's normal default.
   - **Remove from queue** — takes the file off the list entirely. The file itself is left alone on

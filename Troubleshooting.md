@@ -46,19 +46,23 @@ or the Recent Log on the Monitor page, for the actual reason the file failed bef
 so you can fix the underlying cause (a bad preset name, an unreachable destination folder, etc.)
 if it's likely to happen again.
 
-## "Windows protected your PC" / "Unknown Publisher" during install
+## "Windows protected your PC" during install
 
-This is expected for a new release from an independent developer and is not a sign anything is
-wrong. See the full explanation on the **[Installation](Installation)** page.
+Compressarr is signed with a real publisher certificate, but a freshly published release can still
+occasionally trigger this in its first few days, before its download reputation has had time to
+build. This is expected and not a sign anything is wrong. See the full explanation on the
+**[Installation](Installation)** page.
 
 ## "You must install or update .NET to run this application"
 
-This means the **ASP.NET Core Runtime** isn't installed yet — see the
-**[Installation](Installation)** page's Step 1 for the direct download link. It's easy to
-accidentally grab the **.NET Desktop Runtime** instead, since that sounds like the right choice
-for a desktop app, but Compressarr specifically needs ASP.NET Core Runtime because it hosts its
-own web UI. Installing the correct one and relaunching Compressarr (no reboot needed) clears it
-up.
+This only applies if you installed the smaller, non-bundled `Compressarr-Setup-x.x.x.exe` - it
+means the **ASP.NET Core Runtime** isn't installed yet. See the **[Installation](Installation)**
+page's Step 1 for the direct download link. It's easy to accidentally grab the **.NET Desktop
+Runtime** instead, since that sounds like the right choice for a desktop app, but Compressarr
+specifically needs ASP.NET Core Runtime because it hosts its own web UI. Installing the correct
+one and relaunching Compressarr (no reboot needed) clears it up. Alternatively, switch to the
+bundled `Compressarr-Setup-x.x.x-Full.exe` installer instead, which needs no separate runtime at
+all.
 
 If you already have the right runtime installed and still see this error right after **upgrading**
 from an older version of Compressarr, just re-download and run the current installer from the
@@ -86,6 +90,22 @@ A few things to check, in order:
    matches where you actually put the file.
 
 If none of that explains it, a **Reset Resume File** (above) is a safe next step.
+
+## FileBot shows "Unable to establish loopback connection"
+
+If you have the optional FileBot pre-processing feature turned on (Settings > File Name
+Processing) and a run's log shows this under FileBot, it means FileBot can't reach TheTVDB/TMDB
+due to a network issue between FileBot and the internet on this machine - a known FileBot issue,
+not a Compressarr bug. Click the **Fix Network** button right on the File Name Processing card in
+Settings to apply FileBot's own recommended fix, then try again.
+
+## A queued file shows an "Unmatched" badge
+
+Only appears when FileBot pre-processing is on. It means FileBot ran against that file but
+couldn't confidently match/rename it - the file is left exactly as it was and still gets
+compressed and filed normally, just under its original name. Check that file's name against
+what FileBot's TV/Movie Arguments expect, or verify it manually in FileBot itself if you're
+unsure why it didn't match.
 
 ## Reset Lanes / Clear Configuration
 

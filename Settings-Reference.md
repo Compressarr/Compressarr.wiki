@@ -16,6 +16,29 @@ Compressarr at `HandBrakeCLI.exe` and install its presets. **Extra CLI options**
 users pass additional command-line flags to every single conversion; leave this blank unless you
 specifically know you need it.
 
+## File Name Processing (optional FileBot integration)
+
+If you don't run Sonarr/Radarr, filenames dropped into a watch folder often aren't clean or
+consistent enough for reliable TV/Movie detection on their own. This card can optionally shell out
+to the free [FileBot](https://www.filebot.net/) tool to rename and organize files — looked up
+against TheTVDB (TV) and TheMovieDB (Movies) — right before Compressarr scans a Lane's Input
+folder each pass.
+
+- **FileBot Enabled** — the master switch for this whole feature. Off by default.
+- **FileBot path** — where `filebot.exe` is installed.
+- **Fix Network** — if a run's log shows "Unable to establish loopback connection" under FileBot,
+  it means FileBot can't reach TheTVDB/TMDB due to a network issue between FileBot and the
+  internet on this machine. Click this to apply FileBot's own recommended fix and try again.
+- **Process movies** / **Movie Arguments** — enable toggle and FileBot CLI arguments used for
+  files detected as Movies.
+- **Process TV shows** / **TV episode numbering** / **TV Arguments** — enable toggle, a picker for
+  `S01E01`-style vs. `1x01`-style numbering (fills in the Arguments for you), and FileBot CLI
+  arguments used for files detected as TV episodes.
+
+TV and Movies each get their own toggle and Arguments — deliberately separate, since one shared
+argument string can't safely serve both content types at once. A file FileBot couldn't confidently
+rename shows an amber **Unmatched** badge in the Monitor page's queue instead of failing silently.
+
 ## Processing
 
 Controls *how* files get compressed and handled, across every Lane:
@@ -28,6 +51,11 @@ Controls *how* files get compressed and handled, across every Lane:
   fills up with 50 files doesn't try to compress all 50 back-to-back. `0` means no limit.
 - **Original file after convert** — what happens to the *original* file once compression succeeds:
   keep it, permanently delete it, or send it to the Recycle Bin (recoverable, safer default).
+- **Companion file extensions** — which sibling files (subtitles, `.nfo`, artwork, etc. sharing a
+  video's filename) move along with it when it's filed into your library.
+- **Unmatched companion file handling** — what happens to a companion-looking file whose extension
+  isn't on that list, or one left behind once every video in its folder is gone: Maintain, Delete,
+  or send it to the Recycle Bin (default).
 - **On destination collision** — what to do if a file already exists at the destination:
   overwrite it, skip the move, or automatically rename the new one.
 - **Write output to same folder as input** — turns off the "move to a Movie/TV library folder"
@@ -43,7 +71,7 @@ Controls *how* files get compressed and handled, across every Lane:
 - **Log folder** / **Report folder** — where Compressarr writes its run logs and the HTML reports
   it generates after each run.
 - **Log/report retention (days)** — old logs and reports older than this are automatically cleaned
-  up (moved to the Recycle Bin, not permanently deleted).
+  up (moved to the Recycle Bin, not permanently deleted). Set to `0` to keep everything forever.
 - **Open report after run** — whether the HTML report pops open automatically: Always, only when
   there was an error, or Never.
 
@@ -55,6 +83,8 @@ Controls *how* files get compressed and handled, across every Lane:
   Windows.
 - **Poll interval (seconds)** — how often Compressarr checks your Lanes' Input folders for new
   files while monitoring is on.
+- **Queue Completion display** — how the Monitor page's estimated finish time is shown: an
+  absolute date/time, or a countdown duration like `2d 5h 36m` (the default for new installs).
 
 ## Post-execution command
 
