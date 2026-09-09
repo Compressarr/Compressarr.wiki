@@ -38,6 +38,7 @@ Once you're up and running, these pages are here whenever you need them:
 - **[Notifications](Notifications)** — getting a message on your phone/Discord/Slack/etc. when a run finishes
 - **[History Page](History-Page)** — your compression stats over time, and how to read a report
 - **[Backups & Restore](Backups-and-Restore)** — protecting your setup, and moving it to a new PC
+- **[Home Assistant Integration](Home-Assistant-Integration)** — a live stats card on your HA dashboard
 - **[Troubleshooting](Troubleshooting)** — the handful of things people actually get stuck on
 - **[Updating Compressarr](Updating-Compressarr)** — keeping Compressarr up to date
 

@@ -13,6 +13,7 @@
 - [Configuring Notifications](Configuring-Notifications)
 - [History Page](History-Page)
 - [Backups & Restore](Backups-and-Restore)
+- [Home Assistant Integration](Home-Assistant-Integration)
 
 **Help**
 - [Troubleshooting](Troubleshooting)
