@@ -7,6 +7,11 @@ when you want to fine-tune something.
 Every field in the app also has a small **?** next to it — hover over (or tap) one any time for a
 quick reminder of what it does, right there in the app.
 
+If a required field is missing or points at something that doesn't exist (a HandBrake path that's
+no longer valid, a Lane with no preset selected, and similar), Compressarr outlines it in red and
+shows a message in the toolbar — checked both when you open the page and whenever you save. This
+is a warning, not a hard stop: saving still works, so you can fix it at your own pace.
+
 ![The full Settings page](images/settings-page.png)
 
 ## HandBrake
@@ -57,7 +62,9 @@ Controls *how* files get compressed and handled, across every Lane:
   isn't on that list, or one left behind once every video in its folder is gone: Maintain, Delete,
   or send it to the Recycle Bin (default).
 - **On destination collision** — what to do if a file already exists at the destination:
-  overwrite it, skip the move, or automatically rename the new one.
+  overwrite it, skip the move, or automatically rename the new one. Companion files (subtitles,
+  `.nfo`, artwork) follow this same setting and always take the video's own resulting filename, so
+  a renamed video and its companions stay matched.
 - **Write output to same folder as input** — turns off the "move to a Movie/TV library folder"
   step entirely; compressed files just replace the originals in place.
 - **Move converted files into show/movie folders** — the normal behavior described on the
@@ -74,11 +81,18 @@ Controls *how* files get compressed and handled, across every Lane:
   up (moved to the Recycle Bin, not permanently deleted). Set to `0` to keep everything forever.
 - **Open report after run** — whether the HTML report pops open automatically: Always, only when
   there was an error, or Never.
+- **Keep Logs of successful HandBrake Encodes** — off by default. HandBrake writes its own
+  detailed log for every file it converts; with this off, a successful encode's log is deleted as
+  soon as that file finishes instead of sitting around until it ages out under retention above. A
+  failed encode's log is always kept, since the report links to it.
 
 ## Monitoring
 
 - **Enable Monitoring at Startup** — automatically starts watching your Lanes the moment
   Compressarr launches, instead of waiting for you to click Start Monitoring yourself.
+- **Launch Monitor at Startup** — opens the Monitor page in your default browser as soon as
+  Compressarr launches. Independent of Enable Monitoring at Startup above — monitoring and the
+  browser window each start on their own, so you can have either, both, or neither.
 - **Start with Windows (on login)** — launches Compressarr automatically whenever you log into
   Windows.
 - **Poll interval (seconds)** — how often Compressarr checks your Lanes' Input folders for new
