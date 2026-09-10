@@ -61,17 +61,22 @@ template:
   - sensor:
       - name: "Compressarr Current File"
         unique_id: compressarr_current_file
-        state: "{{ state_attr('sensor.compressarr_status', 'fileName') or 'None' }}"
+        state: "{{ state_attr('sensor.compressarr_status', 'fileName') or 'Idle' }}"
         icon: mdi:movie-open-outline
 
       - name: "Compressarr Current Preset"
         unique_id: compressarr_current_preset
-        state: "{{ state_attr('sensor.compressarr_status', 'presetName') or 'None' }}"
+        state: "{{ state_attr('sensor.compressarr_status', 'presetName') or 'Idle' }}"
         icon: mdi:tune
 
       - name: "Compressarr Current Lane"
         unique_id: compressarr_current_lane
-        state: "{{ state_attr('sensor.compressarr_status', 'laneDisplayName') or 'None' }}"
+        state: >-
+          {% if state_attr('sensor.compressarr_status', 'isRunning') %}
+            {{ state_attr('sensor.compressarr_status', 'laneDisplayName') or 'Idle' }}
+          {% else %}
+            Idle
+          {% endif %}
         icon: mdi:folder-play-outline
 
       - name: "Compressarr Progress"
@@ -104,7 +109,15 @@ template:
 
       - name: "Compressarr Queue ETA"
         unique_id: compressarr_queue_eta
-        state: "{{ state_attr('sensor.compressarr_status', 'queueEtaText') or 'Unknown' }}"
+        state: >-
+          {% set eta = state_attr('sensor.compressarr_status', 'queueEtaText') %}
+          {% if eta is none %}
+            Idle
+          {% elif eta == 'Estimating' %}
+            Estimating
+          {% else %}
+            {{ as_timestamp(eta) | timestamp_custom('%b %d, %I:%M %p') }}
+          {% endif %}
         icon: mdi:clock-outline
 ```
 
@@ -157,8 +170,18 @@ cards needed.
 
 ## Notes
 
-- When Compressarr is idle, `fileName`/`presetName` will show **None** rather than a blank or
-  "unknown" value — that's intentional, not a broken sensor.
+- When Compressarr is idle, File/Preset/Lane/Queue ETA all show **Idle** rather than a blank or
+  "unknown" value — that's intentional, not a broken sensor. (If you edit these templates and are
+  tempted to fall back to the literal text "None" instead: don't — Home Assistant specially
+  detects a template that renders to exactly that string and treats it as an accidental leak of
+  Python's `None`, showing the sensor as **Unknown** instead of actually displaying "None.")
+- `queueEtaText` isn't pre-formatted text despite the name — it's `null` (nothing queued),
+  the literal string `"Estimating"` (queued, but not enough throughput data yet), or a raw ISO
+  8601 timestamp once Compressarr can project a completion time. The Queue ETA sensor's template
+  above handles all three and formats the timestamp case into something readable.
+- `laneDisplayName` reflects the *last* lane that ran, not necessarily the one running right now
+  — Compressarr doesn't clear it between passes. The Current Lane sensor above only shows it
+  while `isRunning` is true, falling back to "Idle" otherwise.
 - The REST endpoint has no authentication, matching the rest of Compressarr's web UI — anyone
   who can reach `COMPRESSARR_HOST:1212` on your network can read this same status data. Fine for
   a typical home LAN; keep that in mind if Home Assistant is reaching across a more open network.
