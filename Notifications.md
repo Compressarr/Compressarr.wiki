@@ -54,6 +54,49 @@ Want digest-only notifications from a channel, with no per-run pings at all? Set
 to **Never** and turn on Daily and/or Weekly — the two are completely independent, so any
 combination works.
 
+## Message Format
+
+By default, every notification reads something plain like *"12 file(s) processed, 4.2 GB saved."*
+The **Message Format** card lets you change that wording — it controls the Title/message text sent
+to Discord, Slack, Telegram, Pushover, ntfy, Gotify, and Notifiarr (it doesn't change the desktop
+toast, or the Generic Webhook's raw JSON payload — though the same rendered text does also flow
+into IFTTT's `value1`/`value2` fields and the Generic Webhook's own `title`/`message` fields,
+alongside their other structured data).
+
+Pick a **Style** from the dropdown:
+
+- **Minimal** — `12 file(s), 24.1 GB saved.`
+- **Standard** (the original default wording) — `12 file(s) processed, 24.1 GB saved (53.4%) in
+  42 min.`
+- **Detailed** — three lines: file count and duration, before/after size, and error/warning counts.
+- **Custom** — write your own Title and Body text using `{token}` placeholders (see the table
+  below). A typo in a token name is left as literal text rather than breaking the message, so it's
+  safe to experiment.
+
+Whichever style you pick, a live **Preview** right on the page shows exactly what the message will
+look like, filled in with your real numbers, so you don't have to wait for an actual run (or use
+Test) to see it.
+
+Every built-in style and Custom template draw from the same set of tokens:
+
+| Token | Value |
+|---|---|
+| `{run_number}` | The sequential run number |
+| `{files}` | Files processed this run |
+| `{saved_gb}` / `{saved_pct}` | Space saved, in GB / as a percent |
+| `{before_gb}` / `{after_gb}` | Total size before/after, in GB |
+| `{duration}` | How long the run took |
+| `{outcome}` | Success / Warning / Error |
+| `{error_count}` / `{warning_count}` | Counts for this run |
+| `{retries_succeeded}` | Files recovered via automatic retry this run |
+| `{report_path}` | Local path to this run's HTML report |
+| `{today_files}` / `{today_saved_gb}` | Rollup for today so far |
+| `{month_files}` / `{month_saved_gb}` | Rollup for this calendar month so far |
+| `{year_files}` / `{year_saved_gb}` | Rollup for this calendar year so far |
+
+This only affects the per-run notification — the Daily/Weekly Digest above always uses its own
+fixed wording regardless of what Style is selected here.
+
 ## The services, and where to get what they need
 
 Each service needs something different set up on its own side first (a webhook URL, a bot
