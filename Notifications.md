@@ -93,6 +93,13 @@ Every built-in style and Custom template draw from the same set of tokens:
 | `{today_files}` / `{today_saved_gb}` | Rollup for today so far |
 | `{month_files}` / `{month_saved_gb}` | Rollup for this calendar month so far |
 | `{year_files}` / `{year_saved_gb}` | Rollup for this calendar year so far |
+| `{file_list}` | This run's filenames, one per line |
+
+`{file_list}` is different from every other token here: it's left out of Minimal, Standard, and
+Detailed on purpose, since it's the only one that can put an actual media filename in front of
+wherever the message goes. It only ever shows up if you type `{file_list}` into a **Custom**
+template yourself — think of it as opt-in, not something that could ever leak in through a
+built-in style.
 
 This only affects the per-run notification — the Daily/Weekly Digest above always uses its own
 fixed wording regardless of what Style is selected here.
@@ -116,6 +123,11 @@ include the local file path to that run's HTML report — worth knowing if you'r
 those two at a third-party service, since that path leaves your computer as plain text. Every
 other channel never includes it. A digest isn't tied to any single run, so it never includes a
 report path either, regardless of channel type.
+
+The other exception is filenames — but only if you deliberately ask for them. See **Message
+Format** above: a Custom template that includes `{file_list}` will send that run's filenames to
+whichever channel it's on. Nothing sends filenames unless you've typed `{file_list}` into a
+Custom template yourself.
 
 ## What's next
 
