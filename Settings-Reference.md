@@ -135,6 +135,16 @@ Two related but different things live here:
 
 - **Port** — which network port the browser interface listens on. Only change this if `1212`
   conflicts with something else on your machine; changing it requires restarting Compressarr.
+- **App** — Compressarr is an installable PWA, and this card shows whichever of three states
+  actually applies:
+  - **Install as app** button (Chrome, Edge, Android) — installs Compressarr as a standalone app
+    with its own icon and no browser chrome, useful on a phone or tablet or for one-tap desktop
+    access.
+  - On iOS Safari, which has no installable prompt at all: instructions to tap the Share icon,
+    then **Add to Home Screen**.
+  - If you're already running the installed app: instructions for uninstalling it from your
+    browser's own app list (`chrome://apps` or `edge://apps`) — no web page can trigger an
+    uninstall directly, by design.
 
 ## Maintenance
 

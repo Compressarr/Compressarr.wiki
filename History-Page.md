@@ -31,6 +31,9 @@ Each report is a self-contained page you can open, save, or share on its own. It
 - Any errors or warnings for that run, with a "Full Details" link to the exact HandBrake log for a
   file if something went wrong
 
+A close button in the upper-right corner closes the report - most useful when Compressarr is
+running as an installed app (PWA), which has no browser chrome of its own to close a tab with.
+
 ![A sample Compressarr HTML report](images/sample-report.png)
 
 *(This particular example is representational test data, not a real film — your own results will
