@@ -41,6 +41,13 @@ Below Current Status is the list of files waiting to be compressed, across every
 order Compressarr will actually process them. The heading itself always shows a live count, e.g.
 **"4 Files In Queue."**
 
+**A file's place in line is locked in the moment Compressarr first sees it.** A new file always
+joins at the *end* of the queue — never ahead of files already waiting, even if its name would sort
+earlier — and from then on only *you* can move it (by dragging it, or with Move to top / Move to
+bottom). Changing a file's preset, skipping it, or other files arriving later never reshuffles
+anything. A file that's dropped back into a Lane's folder after it was already compressed once is
+treated as a new arrival too, so it also goes to the end.
+
 Each row shows:
 
 - A small **⠿** grip handle on the left — **click and drag it up or down to change that file's
