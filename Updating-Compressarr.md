@@ -16,6 +16,8 @@ your current Compressarr version and your installed HandBrakeCLI version.
 - The top **Check for Updates** button checks for a newer version of Compressarr itself.
 - The second **Check for Updates** button (under HandBrakeCLI) checks whether a newer version of
   HandBrake is available separately.
+- **In Compressarr 2.2 (beta)**, a third card checks ffmpeg the same way, following your chosen
+  download channel. See **[The ffmpeg Download Channel](ffmpeg-Download-Channel)**.
 
 ## How to actually update
 

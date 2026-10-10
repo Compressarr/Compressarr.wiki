@@ -42,6 +42,11 @@ Once you're up and running, these pages are here whenever you need them:
 - **[Troubleshooting](Troubleshooting)** — the handful of things people actually get stuck on
 - **[Updating Compressarr](Updating-Compressarr)** — keeping Compressarr up to date
 
+New in the Compressarr 2.2 beta:
+
+- **[Advanced Options](Advanced-Options)** — the Advanced button in the top bar and what it reveals
+- **[The ffmpeg Download Channel](ffmpeg-Download-Channel)** — Stable vs Latest ffmpeg, and how to switch
+
 ## The short version, if you're in a hurry
 
 1. Install Compressarr and point it at your `HandBrakeCLI.exe` (or let it download one for you).

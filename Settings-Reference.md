@@ -151,6 +151,12 @@ Two related but different things live here:
 A set of "reset" buttons for troubleshooting. Covered in full, with exactly when you'd want to use
 each one, on the **[Troubleshooting](Troubleshooting)** page.
 
+> [!NOTE]
+> **In Compressarr 2.2 (beta)**, only **Reset Resume File** and **Clean Up Now** are shown by default. The six
+> destructive buttons - Clear Logs, Clear History, Purge Logs & Reports, Clear All, Reset Lanes and
+> Clear Configuration - appear when you turn on **Advanced** in the top bar. See
+> **[Advanced Options](Advanced-Options)**.
+
 ## What's next
 
 If you'd like a message on your phone or in Discord/Slack when a run finishes, see

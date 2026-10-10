@@ -15,6 +15,10 @@
 - [Backups & Restore](Backups-and-Restore)
 - [Home Assistant Integration](Home-Assistant-Integration)
 
+**New in 2.2 (beta)**
+- [Advanced Options](Advanced-Options)
+- [The ffmpeg Download Channel](ffmpeg-Download-Channel)
+
 **Help**
 - [Troubleshooting](Troubleshooting)
 - [Updating Compressarr](Updating-Compressarr)

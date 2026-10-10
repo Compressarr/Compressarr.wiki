@@ -109,6 +109,11 @@ unsure why it didn't match.
 
 ## Reset Lanes / Clear Configuration
 
+> [!NOTE]
+> In Compressarr 2.2 (beta) these, and the other red buttons (Clear Logs, Clear History, Purge Logs &
+> Reports, Clear All), are hidden until you click **Advanced** in the top bar. See
+> **[Advanced Options](Advanced-Options)**.
+
 Two more buttons live in the same Maintenance card, for more drastic resets:
 
 - **Reset Lanes** deletes every configured Lane and replaces them with one new, blank Lane. Every
