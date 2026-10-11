@@ -46,6 +46,7 @@ New in the Compressarr 2.2 beta:
 
 - **[Advanced Options](Advanced-Options)** — the Advanced button in the top bar and what it reveals
 - **[The ffmpeg Download Channel](ffmpeg-Download-Channel)** — Stable vs Latest ffmpeg, and how to switch
+- **[Dolby Vision & HDR10+ with ffmpeg](Dolby-Vision-and-HDR10-Plus-with-ffmpeg)** — what happens to those files, and the three choices
 
 ## The short version, if you're in a hurry
 
