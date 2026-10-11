@@ -44,6 +44,7 @@ Once you're up and running, these pages are here whenever you need them:
 
 New in the Compressarr 2.2 beta:
 
+- **[The Preset Catalog](The-Preset-Catalog)** — extra encoding profiles you can add without a new release
 - **[Advanced Options](Advanced-Options)** — the Advanced button in the top bar and what it reveals
 - **[The ffmpeg Download Channel](ffmpeg-Download-Channel)** — Stable vs Latest ffmpeg, and how to switch
 - **[Dolby Vision & HDR10+ with ffmpeg](Dolby-Vision-and-HDR10-Plus-with-ffmpeg)** — what happens to those files, and the three choices

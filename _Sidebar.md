@@ -16,6 +16,7 @@
 - [Home Assistant Integration](Home-Assistant-Integration)
 
 **New in 2.2 (beta)**
+- [The Preset Catalog](The-Preset-Catalog)
 - [Advanced Options](Advanced-Options)
 - [The ffmpeg Download Channel](ffmpeg-Download-Channel)
 - [Dolby Vision & HDR10+ with ffmpeg](Dolby-Vision-and-HDR10-Plus-with-ffmpeg)
