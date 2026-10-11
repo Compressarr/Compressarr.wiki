@@ -13,7 +13,7 @@ The general-purpose, everyday preset. Good for most TV shows and movies up to 10
   balance between file size and visual quality — noticeably smaller than the original without
   being obviously worse to look at. Uses a fairly quick encoder speed setting, so it doesn't take
   forever per file.
-- **Audio**: Re-encoded to Dolby Digital Plus (E-AC3), preserving up to 7.1-channel surround sound
+- **Audio**: Re-encoded to Dolby Digital Plus (E-AC3), keeping surround sound up to 5.1 channels (E-AC3 cannot carry 7.1, so a 7.1 source is mixed down to 5.1)
   if the source has it. Only keeps one audio track (the first matching one), so a source with
   multiple audio tracks — commentary, other languages — won't carry all of them over. Falls back
   to AAC automatically if E-AC3 isn't possible for that track.
