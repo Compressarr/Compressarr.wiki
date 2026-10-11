@@ -53,6 +53,24 @@ On the report, hovering the badge explains it. In the run log and the file's row
 
 > Dolby Vision dynamic metadata would be lost by ffmpeg, and the profile has no HandBrake fallback preset - the file was left alone.
 
+## HandBrake lanes have a similar guard
+
+A HandBrake lane runs its profile exactly as written, so the same question comes up there: what if an HDR file meets a profile
+that would lose the HDR? Before encoding, Compressarr checks (using ffprobe) whether the profile's video encoder can be relied on
+for HDR:
+
+- **H.264 profiles** (x264, and the H.264 hardware encoders) can only produce SDR. An HDR10, HLG, Dolby Vision or HDR10+ file would
+  come out with washed-out colours.
+- **Hardware H.265 and AV1 encoders** (NVEnc, QSV, AMF) keep ordinary HDR10, but can't keep Dolby Vision or HDR10+.
+- **x265 and SVT-AV1** keep everything, including Dolby Vision (HandBrake converts it to Dolby Vision profile 8.1) and HDR10+, as
+  long as the profile's dynamic-metadata passthrough is on. These are never checked, so they cost nothing.
+
+When a file would be damaged, it is left alone and reported as **ERROR 114**, and it stays in the queue with its ERROR badge until
+you change something and use **Remove** on its row. To encode such files anyway, tick **Allow HDR files to lose their HDR** on the
+lane (it is under **Advanced** on the Lanes page). A Dolby Vision profile 5 file is always refused, for the same wrong-colours
+reason as above. If ffprobe isn't installed, the check is skipped with one note in the log - install ffmpeg on the Encoder page to
+turn it on.
+
 ## Keeping Dolby Vision
 
 If you want Dolby Vision or HDR10+ kept, use a **HandBrake lane** for those files (HandBrake's own profiles keep it where the
