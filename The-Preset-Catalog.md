@@ -5,7 +5,7 @@
 
 Compressarr ships with a few built-in encoding profiles. The **preset catalog** is how it gets more: a public list of extra profiles
 that Compressarr can read and you can add from, without waiting for a new Compressarr release. It lives at
-**https://github.com/MrWizardCT/Compressarr-Presets**.
+**https://github.com/Compressarr/Compressarr-Presets**.
 
 Nothing is automatic. Compressarr never adds a profile by itself, and it never checks the catalog on a timer. You open the catalog,
 tick what you want, and add it.
@@ -15,7 +15,7 @@ tick what you want, and add it.
 On the **Profiles** page, press **Import** and open the **From Catalog** tab (it sits between *From installed HandBrake* and
 *From a presets file*). At the top it says where the profiles come from:
 
-> Importing from: **Compressarr Presets** - https://github.com/MrWizardCT/Compressarr-Presets
+> Importing from: **Compressarr Presets** - https://github.com/Compressarr/Compressarr-Presets
 
 Each profile in the list shows its description, who made it, what it needs, and a note on what changed in that version. A small label
 tells you where it stands:

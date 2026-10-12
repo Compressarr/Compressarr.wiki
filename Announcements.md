@@ -15,7 +15,7 @@ or something worth knowing before it happens. It is a small **bell** in the top 
 ## Where the messages come from
 
 The messages are posted by the project to a public GitHub repository,
-[Compressarr-Announcements](https://github.com/MrWizardCT/Compressarr-Announcements). Compressarr downloads one small file from it
+[Compressarr-Announcements](https://github.com/Compressarr/Compressarr-Announcements). Compressarr downloads one small file from it
 when it starts and then about once a day.
 
 - **Nothing about you is sent.** It is an ordinary download of a public file. GitHub can see your computer's IP address, as it can

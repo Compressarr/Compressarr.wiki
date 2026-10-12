@@ -66,7 +66,7 @@ all.
 
 If you already have the right runtime installed and still see this error right after **upgrading**
 from an older version of Compressarr, just re-download and run the current installer from the
-[Releases page](https://github.com/MrWizardCT/Compressarr/releases) — as of v2.1.1 the installer
+[Releases page](https://github.com/Compressarr/Compressarr/releases) — as of v2.1.1 the installer
 automatically cleans up files left behind by a previous version before installing, which is what
 this specific case turned out to be.
 
@@ -127,7 +127,7 @@ over, not as a general troubleshooting first step.
 
 ## Still stuck?
 
-Open an issue on the [GitHub repository](https://github.com/MrWizardCT/Compressarr/issues) with a
+Open an issue on the [GitHub repository](https://github.com/Compressarr/Compressarr/issues) with a
 description of what happened — a copy of the relevant part of the Recent Log or an HTML report is
 often the fastest way to get help.
 

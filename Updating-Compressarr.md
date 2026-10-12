@@ -33,7 +33,7 @@ your current Compressarr version and your installed HandBrakeCLI version.
 Updating Compressarr uses the exact same steps as installing it the first time:
 
 1. Go to **[Installation](Installation)** and download the newest installer from the
-   [Releases page](https://github.com/MrWizardCT/Compressarr/releases).
+   [Releases page](https://github.com/Compressarr/Compressarr/releases).
 2. Run it, the same way you did originally.
 
 You do **not** need to uninstall the old version first, and you won't lose your Lanes, settings,

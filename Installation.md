@@ -44,7 +44,7 @@ it up. (This only applies to the smaller, non-bundled installer — the
 
 ## Step 2 — Download the installer
 
-Go to the [Releases page](https://github.com/MrWizardCT/Compressarr/releases) on GitHub and, under
+Go to the [Releases page](https://github.com/Compressarr/Compressarr/releases) on GitHub and, under
 the top release's **Assets** section (you may need to click "Assets" to expand the list), download
 whichever of the two files you picked in Step 1.
 
