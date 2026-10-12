@@ -6,6 +6,15 @@ Compressarr checks GitHub once a day for a newer release. If one is available, a
 quietly appears in the toolbar at the top of every page — you don't need to go looking for it.
 Clicking that icon takes you straight to the new release on GitHub.
 
+## Stable or beta updates
+
+**Settings > Updates** chooses which releases the update check offers:
+
+- **Stable releases only** (the default): real releases, as always.
+- **Stable and beta releases**: the newest version of any kind. A beta counts as newer than an older stable, so someone on 2.1.x is offered a 2.2 beta, and someone on a 2.2 beta is offered 2.2.0 when it is released (and never told to go back to an older stable).
+
+Beta builds are test versions: they have the newest features and can have bugs. Changing the setting re-checks right away.
+
 ## The About page
 
 You can also check manually any time from the **About** page in the sidebar, which also shows
