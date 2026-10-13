@@ -29,7 +29,8 @@ when it starts and then about once a day.
 ## Turning it off
 
 Open **Settings** and untick **Show announcements from the Compressarr project** in the **Announcements** card, then Save. The bell
-disappears and Compressarr stops asking GitHub altogether. Tick it again to bring it back.
+disappears as soon as you save, without changing page, and Compressarr stops asking GitHub altogether. Tick it again and save
+to bring it back; Compressarr looks for news straight away, so the bell returns within a few seconds.
 
 The **About** page shows whether announcements are on and when they were last checked.
 
