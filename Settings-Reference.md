@@ -119,6 +119,37 @@ once it's been compressed — so they don't try to re-download the original, lar
 
 This step is entirely optional — Compressarr works perfectly well without Sonarr or Radarr.
 
+## Queue Posters (optional)
+
+A small poster beside each file in the Monitor page's queue, and a larger one beside the file being encoded. It is **off by default**.
+Posters come from [TMDB (The Movie Database)](https://www.themoviedb.org), which needs a free API key of your own.
+
+1. Sign up for a free account at <https://www.themoviedb.org/login>, then open your account **Settings > API** and copy the **API Key**
+   (the shorter one - not the *Read Access Token*).
+2. In Settings, tick **Show Posters on Queue**, paste the key into **TMDB API Key** and press **Test Key**, then Save.
+
+| Setting | What it does |
+|---|---|
+| **Show Posters on Queue** | Turns the feature on. While it is off, Compressarr never contacts TMDB. |
+| **TMDB API Key** | Your own key. **Test Key** checks what is typed, saved or not. |
+| **Poster size** | Small, Medium or Large on the Monitor page. |
+| **Use smaller images** | Downloads TMDB's smaller picture sizes: lighter and faster, a little less sharp on a high-resolution screen. |
+| **Clear Cached Posters** | Deletes every saved poster; they are downloaded again when needed. |
+
+**What is sent:** only the show name (for a TV file) or the title and year (for a movie), taken from the file name - never a folder
+path, a file size or anything else. **What is stored:** each title is looked up once and each picture downloaded once, into the
+`posters` folder in Compressarr's data folder (it is not part of backups, and deleting it is safe), so there are no repeated requests
+and the posters still show offline.
+
+**Which files get a poster:** a TV file is matched by its show name (the part before the season and episode, e.g. *Breaking Bad*
+in *Breaking Bad - S05E14 - Ozymandias.mkv*). A movie needs a year in brackets - *Fight Club (1999).mkv* - because a title
+with no year matches the wrong film too often. A file that cannot be matched, or whose title TMDB does not know, shows a
+neutral placeholder.
+
+Your key is stored in your settings file like the Sonarr and Radarr keys, and is included in exported configurations and backups.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
 ## Backup & Restore / Backups
 
 Two related but different things live here:

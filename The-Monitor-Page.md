@@ -37,6 +37,9 @@ page.
 
 ## In Queue
 
+> **Posters:** with **Show Posters on Queue** turned on in Settings (see [Settings Reference](Settings-Reference#queue-posters-optional)),
+> each row also shows a small poster, and the file being encoded gets a larger one in Current Status.
+
 Below Current Status is the list of files waiting to be compressed, across every Lane, in the
 order Compressarr will actually process them. The heading itself always shows a live count, e.g.
 **"4 Files In Queue."**
