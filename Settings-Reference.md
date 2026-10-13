@@ -139,7 +139,7 @@ Posters come from [TMDB (The Movie Database)](https://www.themoviedb.org), which
 **What is sent:** only the show name (for a TV file) or the title and year (for a movie), taken from the file name - never a folder
 path, a file size or anything else. **What is stored:** each title is looked up once and each picture downloaded once, into the
 `posters` folder in Compressarr's data folder (it is not part of backups, and deleting it is safe), so there are no repeated requests
-and the posters still show offline.
+and the posters still show offline. A poster picture that has not been used for the **Retention days** period (see Logging & Reports; 30 by default, and 0 means keep everything) is deleted automatically once a day while the feature is on; what was looked up is kept, so the picture is simply downloaded again if that title comes back.
 
 **Which files get a poster:** a TV file is matched by its show name (the part before the season and episode, e.g. *Breaking Bad*
 in *Breaking Bad - S05E14 - Ozymandias.mkv*). A movie needs a year in brackets - *Fight Club (1999).mkv* - because a title
