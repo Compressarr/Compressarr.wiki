@@ -10,7 +10,9 @@ or something worth knowing before it happens. It is a small **bell** in the top 
   text, and sometimes a **Read more** button.
 - Opening the list marks everything in it as seen, and the dot goes away.
 - A message stays on the list for 30 days from its date, then it drops off.
-- A newly installed Compressarr does not show a dot for news from before it was installed.
+- A newly installed Compressarr does not show a dot for news from before it was installed. The one exception is the **welcome**
+  message: the project marks one message as a welcome, and a Compressarr that has not read it yet shows it as new once, however
+  long ago it was posted. After you have opened it, it drops off the list like any other message.
 
 ## Where the messages come from
 
