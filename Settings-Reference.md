@@ -134,7 +134,8 @@ Posters come from [TMDB (The Movie Database)](https://www.themoviedb.org), which
 | **TMDB API Key** | Your own key. **Test Key** checks what is typed, saved or not. |
 | **Poster size** | Small, Medium or Large on the Monitor page. |
 | **Use smaller images** | Downloads TMDB's smaller picture sizes: lighter and faster, a little less sharp on a high-resolution screen. |
-| **Clear Cached Posters** | Deletes every saved poster; they are downloaded again when needed. |
+
+To empty the saved posters by hand, use **Clear Cached Posters** under [Maintenance](#maintenance); they are downloaded again when needed.
 
 **What is sent:** only the show name (for a TV file) or the title and year (for a movie), taken from the file name - never a folder
 path, a file size or anything else. **What is stored:** each title is looked up once and each picture downloaded once, into the
