@@ -37,6 +37,9 @@ page.
 
 ## In Queue
 
+> **Passthrough:** a file whose profile is *Passthrough (no re-encode)* shows a teal **Passthrough** badge, and while it runs the
+> status reads *Copying File in Lane ...*. See [Understanding Lanes](Understanding-Lanes#passthrough-everything-except-the-re-encode).
+
 > **Posters:** with **Show Posters on Queue** turned on in Settings (see [Settings Reference](Settings-Reference#queue-posters-optional)),
 > each row also shows a small poster, and the file being encoded gets a larger one in Current Status.
 

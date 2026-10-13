@@ -47,6 +47,25 @@ the usual `S01E02`-style pattern TV episodes use). Based on that, it picks:
 Both **Input**, **Output**, and every destination path field have a **Browse...** button next to
 them, which opens a folder picker so you don't have to type paths out by hand.
 
+### Passthrough: everything except the re-encode
+
+Each **Profile** dropdown (Movie and TV) has one extra choice at the top, **Passthrough (no re-encode)**. A file given it is
+**copied** instead of being compressed, and everything else Compressarr does still happens: it's filed into your Movie/TV
+folders, renamed if you use FileBot, its source is deleted, recycled or kept according to your Settings, companion files
+(subtitles, artwork) move with it, Sonarr/Radarr are told, and the title tag is cleared if you've turned that on. It's for
+libraries where you want Compressarr's organising without changing the video itself.
+
+- **Per type:** a lane can re-encode movies and pass TV through, or the other way round.
+- **One file only:** on the Monitor page's queue, a single file's profile dropdown also offers it, to pass just that file through.
+- **No encoder needed:** a lane that only uses Passthrough runs even if HandBrake or ffmpeg isn't installed, and HDR / Dolby Vision
+  files are never refused (nothing is re-encoded, so nothing can be lost).
+- **On the Monitor:** the row shows a teal **Passthrough** badge; while it runs the status says *Copying File in Lane ...* with a
+  percentage. **Pause** isn't available during a copy (there is no encoder to pause); **Abort** works and leaves no partial file.
+- **Reports and History:** a teal Passthrough badge replaces the profile name in the report. In History the file is counted, but its
+  sizes are not, so your savings figures stay the real ones.
+- **Disk space:** it's a copy, so the Output step needs room for the copy until the original is removed, and with "keep the
+  source" you end up with two copies of the file.
+
 ## How a file actually moves through a Lane
 
 ```
