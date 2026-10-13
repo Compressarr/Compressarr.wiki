@@ -11,7 +11,7 @@ All of this is set up from the **Notifications** page in the sidebar.
 ## Desktop Toast Notifications
 
 The simplest option: a small Windows notification pop-up when a run finishes, which opens the
-report if you click it. Turn it on with the single checkbox at the top of the page. It's off by
+report if you click it. Turn it on with the single toggle at the top of the page. It's off by
 default because it only makes sense on a desktop machine you're sitting at — not much use if
 Compressarr is running on a headless server somewhere.
 
@@ -41,14 +41,14 @@ summary instead of, or alongside, a message after every single run. It reads som
 
 Right on each channel's own row, under its Trigger/Name:
 
-- **Daily** / **Weekly** — independent checkboxes. Turn on one, both, or neither.
+- **Daily** / **Weekly** — independent toggles. Turn on one, both, or neither.
 - **at (time)** — what local time each one fires. Daily and Weekly each have their own time.
 - **on (day)** — which day of the week Weekly fires.
 - **Test** — sends a real digest right now, using today's actual numbers rather than a canned
   message, once for each digest type currently checked (both, if both are checked) — this bypasses
   the schedule entirely, so you don't have to wait to see what it'll look like.
 - **Save** — same as the channel's own Save button above.
-- **Clear** — unchecks both Daily and Weekly without saving, if you want to back out.
+- **Clear** — turns off both Daily and Weekly without saving, if you want to back out.
 
 Want digest-only notifications from a channel, with no per-run pings at all? Set its **Trigger**
 to **Never** and turn on Daily and/or Weekly — the two are completely independent, so any

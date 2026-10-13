@@ -126,7 +126,7 @@ Posters come from [TMDB (The Movie Database)](https://www.themoviedb.org), which
 
 1. Sign up for a free account at <https://www.themoviedb.org/login>, then open your account **Settings > API** and copy the **API Key**
    (the shorter one - not the *Read Access Token*).
-2. In Settings, tick **Show Posters on Queue**, paste the key into **TMDB API Key** and press **Test Key**, then Save.
+2. In Settings, turn on **Show Posters on Queue**, paste the key into **TMDB API Key** and press **Test Key**, then Save.
 
 | Setting | What it does |
 |---|---|
