@@ -94,6 +94,7 @@ Every built-in style and Custom template draw from the same set of tokens:
 | `{month_files}` / `{month_saved_gb}` | Rollup for this calendar month so far |
 | `{year_files}` / `{year_saved_gb}` | Rollup for this calendar year so far |
 | `{file_list}` | This run's filenames, one per line |
+| `{machine}` | The machine name (see below), or nothing when it isn't turned on |
 
 `{file_list}` is different from every other token here: it's left out of Minimal, Standard, and
 Detailed on purpose, since it's the only one that can put an actual media filename in front of
@@ -103,6 +104,24 @@ built-in style.
 
 This only affects the per-run notification — the Daily/Weekly Digest above always uses its own
 fixed wording regardless of what Style is selected here.
+
+### Telling machines apart
+
+If you run Compressarr on more than one machine, tick **Include machine name** on the Message Format
+card and give this machine a name (for example *Basement NAS*). It is off by default, and nothing is
+added to a notification until you tick it and save. When you tick it, the name field is filled in with
+the computer's own name as a starting point; change it to anything you like (up to 40 characters).
+
+- **Minimal, Standard and Detailed** start the title with the name in square brackets:
+  `[Basement NAS] Compressarr run #47 - Success`. The Daily/Weekly Digests and the **Test** button
+  do the same, so a test shows you what a real message will look like.
+- **Custom** doesn't add anything by itself: put `{machine}` wherever you want the name in the title
+  or body.
+- **Generic Webhook**: its JSON gets an extra `machine` field, and its `title` is left unchanged.
+- The **desktop toast** is never changed - you're already at that machine.
+
+The name is sent to whichever services you've set up, like the rest of the message. Square brackets
+and control characters are removed from it.
 
 ## The services, and where to get what they need
 
