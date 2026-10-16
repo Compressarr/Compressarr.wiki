@@ -82,11 +82,15 @@ the error so Compressarr can pick the file up again fresh on its next scan, with
 file itself. (If your queue is showing something confusing or stuck and none of this fixes it, see
 [Troubleshooting](Troubleshooting) for how to reset it completely.)
 
-## Recent Log
+## Live Log
 
 The black panel at the bottom shows a live, scrolling log of what Compressarr's doing —
 scan results, progress updates, and any errors — useful if you want to see exactly what happened
-during a run without waiting for the full report.
+during a run without waiting for the full report. It keeps the last 200 lines.
+
+Because the panel refreshes every second or so, text you select in it is cleared. Press **View Log**
+under it to open the same lines in a **Log Snapshot** window that does not refresh by itself, with
+**Copy all** and **Refresh** buttons, and select or copy from there.
 
 ## What's next
 

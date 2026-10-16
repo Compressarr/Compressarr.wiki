@@ -42,7 +42,7 @@ controls.
 Clicking **Remove** only clears the tracked error — it does **not** touch the file itself. The
 file stays exactly where it was, and Compressarr will pick it up again as a brand-new file the
 next time it scans that Lane's Input folder. Check the **[History Page](History-Page)**'s reports,
-or the Recent Log on the Monitor page, for the actual reason the file failed before removing it,
+or the Live Log on the Monitor page, for the actual reason the file failed before removing it,
 so you can fix the underlying cause (a bad preset name, an unreachable destination folder, etc.)
 if it's likely to happen again.
 
@@ -128,7 +128,7 @@ over, not as a general troubleshooting first step.
 ## Still stuck?
 
 Open an issue on the [GitHub repository](https://github.com/Compressarr/Compressarr/issues) with a
-description of what happened — a copy of the relevant part of the Recent Log or an HTML report is
+description of what happened — a copy of the relevant part of the Live Log or an HTML report is
 often the fastest way to get help.
 
 ## What's next
