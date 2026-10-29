@@ -1,7 +1,7 @@
 # First-Time Setup
 
 > [!NOTE]
-> This page describes **Compressarr 2.2**. If you used 2.1, the setup is shorter: there is no "install presets" step any more,
+> This page describes **Compressarr 3.0**. If you used 2.1, the setup is shorter: there is no "install presets" step any more,
 > because Compressarr's own profiles are built in.
 
 After [installing Compressarr](Installation) and opening the Web UI for the first time, there is just **one thing** to take care

@@ -27,7 +27,8 @@ At the top of the page, next to the page title, are the main controls:
 This card shows what's happening right now: which Lane and file Compressarr is working on, which
 preset it's using, and a live progress bar with percentage, speed (fps), and an estimated time
 remaining for the current file. When nothing is being compressed, it simply says "Waiting for
-files."
+files." While a file is being compressed, a small **film strip** (movie), **TV** (show) or **camera** (any other
+video) in the card's top right corner says which kind of file it is.
 
 It also shows a **Queue Completion** estimate — how long until the *whole* queue finishes, not
 just the current file — based on real observed encoding speed. It shows "Estimating" until enough
@@ -64,7 +65,12 @@ Each row shows:
   being interrupted), **Skipped** (see below), **Error** (the last attempt failed), or **Unmatched**
   (only if FileBot pre-processing is on — FileBot couldn't confidently rename this file, so it was
   left as-is).
-- The Lane name, filename, and file size.
+- The Lane name, filename, and file size. A small icon sits just left of the filename showing how Compressarr
+  classified the file: a **TV** when the name has a season and episode (`S02E07` or `2x07`), a **film strip** when it
+  has a `(year)` like `Inception (2010)`, and a **camera** for any other video (a home video, a clip). Such a file
+  still gets the Lane's movie preset and is filed as a movie; the report and the run log call it **Video**, and History counts it with the movies. A TV file named without a
+  season and episode shows the camera for the same reason. See [Home videos](Understanding-Lanes#home-videos-and-other-files-that-arent-movies-or-shows)
+  for where such a file is filed and how to keep home videos in a library of their own.
 - A dropdown showing which preset will be used for that file. You can click it and pick a
   different preset just for that one file, without changing the Lane's overall default.
 - A **⋮** (three-dot) button opening a small menu with:

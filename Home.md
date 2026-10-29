@@ -34,15 +34,19 @@ If this is your first time here, read the pages in this order:
 
 Once you're up and running, these pages are here whenever you need them:
 
-- **[Settings Reference](Settings-Reference)** — what every setting on the Settings page does
+- **[The Scheduler Page](The-Scheduler-Page)** — run encodes at a gentler priority by day, or only at night
+- **[Encoders and Profiles](Encoders-and-Profiles)** — HandBrake, the optional ffmpeg encoder, and the profiles that define every encode
+- **[Settings Reference](Settings-Reference)** — what every setting on the Settings page does, including the web login and API keys
 - **[Notifications](Notifications)** — getting a message on your phone/Discord/Slack/etc. when a run finishes
+- **[Configuration File Reference](Configuration-File-Reference)** — what is in the settings file, for people who want to look
 - **[History Page](History-Page)** — your compression stats over time, and how to read a report
 - **[Backups & Restore](Backups-and-Restore)** — protecting your setup, and moving it to a new PC
-- **[Home Assistant Integration](Home-Assistant-Integration)** — a live stats card on your HA dashboard
+- **[API and Automation](API-and-Automation)** — the Automation API (`/api/v1`): every call, field and example, for scripts and dashboards
+- **[Home Assistant Integration](Home-Assistant-Integration)** — a live stats card on your HA dashboard, and holding the queue while the TV is on, using Compressarr API keys
 - **[Troubleshooting](Troubleshooting)** — the handful of things people actually get stuck on
 - **[Updating Compressarr](Updating-Compressarr)** — keeping Compressarr up to date
 
-New in the Compressarr 2.2 beta:
+More:
 
 - **[The Preset Catalog](The-Preset-Catalog)** — extra encoding profiles you can add without a new release
 - **[Advanced Options](Advanced-Options)** — the Advanced button in the top bar and what it reveals

@@ -44,9 +44,9 @@ to receive a POST request with a JSON body.
 5. **Custom Headers** (optional): one per line as `Name: Value` — e.g. an `Authorization`
    header some services require, such as `Authorization: Bearer your-token-here`.
 
-Unlike every other channel, Generic Webhook's payload also includes the local file path to
-that run's HTML report — worth knowing if the destination is a third-party service, since that
-path leaves your computer as plain text.
+Unlike every other channel, Generic Webhook's payload also includes the link to that run's
+report (your computer's name and the run's number) — worth knowing if the destination is a
+third-party service, since that address leaves your computer as plain text.
 
 ## Gotify
 
@@ -71,7 +71,7 @@ Gotify has no public hosted service — this always points at a server you run y
 7. **Event Name**: the exact event name from step 3.
 8. **Webhooks Key**: the key from step 5.
 
-Like Generic Webhook, IFTTT's payload includes the local file path to the HTML report as one
+Like Generic Webhook, IFTTT's payload includes the link to the report as one
 of the `value1`/`value2`/`value3` fields IFTTT reads.
 
 ## Notifiarr

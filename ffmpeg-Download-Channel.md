@@ -1,10 +1,10 @@
 # The ffmpeg Download Channel
 
 > [!NOTE]
-> This page describes **Compressarr 2.2** (currently in beta). ffmpeg support, and this setting,
+> This page describes **Compressarr 3.0**. ffmpeg support, and this setting,
 > don't exist in Compressarr 2.1.
 
-Compressarr 2.2 can use **ffmpeg** as an optional second encoder next to HandBrake. A lane only uses
+Compressarr 3.0 can use **ffmpeg** as an optional second encoder next to HandBrake. A lane only uses
 it if you pick *ffmpeg* as that lane's encoder on the **Lanes** page - until then nothing changes.
 
 You don't have to find and install ffmpeg yourself: on the **Encoder** page, **Check/Install** can

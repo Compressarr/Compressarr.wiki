@@ -1,7 +1,7 @@
 # The Preset Catalog
 
 > [!NOTE]
-> This page describes **Compressarr 2.2** (currently in beta). The catalog doesn't exist in Compressarr 2.1.
+> This page describes **Compressarr 3.0**. The catalog doesn't exist in Compressarr 2.1.
 
 Compressarr ships with a few built-in encoding profiles. The **preset catalog** is how it gets more: a public list of extra profiles
 that Compressarr can read and you can add from, without waiting for a new Compressarr release. It lives at

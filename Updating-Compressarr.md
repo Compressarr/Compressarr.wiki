@@ -10,8 +10,8 @@ Clicking that icon takes you straight to the new release on GitHub.
 
 **Settings > Updates** chooses which releases the update check offers:
 
-- **Stable releases only**: real releases, as always. (This becomes the default again when 2.2 is released.)
-- **Stable and beta releases** (the default during the 2.2 betas): the newest version of any kind. A beta counts as newer than an older stable, so someone on 2.1.x is offered a 2.2 beta, and someone on a 2.2 beta is offered 2.2.0 when it is released (and never told to go back to an older stable).
+- **Stable releases only** (the default): real releases, as always.
+- **Stable and beta releases**: the newest version of any kind. A beta counts as newer than an older stable, so you are offered each new beta, and never told to go back to an older stable.
 
 Beta builds are test versions: they have the newest features and can have bugs. Changing the setting re-checks right away.
 
@@ -25,7 +25,7 @@ your current Compressarr version and your installed HandBrakeCLI version.
 - The top **Check for Updates** button checks for a newer version of Compressarr itself.
 - The second **Check for Updates** button (under HandBrakeCLI) checks whether a newer version of
   HandBrake is available separately.
-- **In Compressarr 2.2 (beta)**, a third card checks ffmpeg the same way, following your chosen
+- A third card checks ffmpeg the same way, following your chosen
   download channel. See **[The ffmpeg Download Channel](ffmpeg-Download-Channel)**.
 
 ## How to actually update

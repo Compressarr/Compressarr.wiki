@@ -35,7 +35,8 @@ in Output.
 ### Content Routing (Movie / TV)
 
 Compressarr looks at each filename and decides whether it's a TV episode or a movie (it looks for
-the usual `S01E02`-style pattern TV episodes use). Based on that, it picks:
+the usual `S01E02`-style pattern TV episodes use; anything without one is treated as a movie, see
+[Home videos](#home-videos-and-other-files-that-arent-movies-or-shows) below). Based on that, it picks:
 
 - **Preset** — which HandBrake quality preset to compress it with. TV and Movies can use different
   presets, since a fast-moving cartoon and a big-budget film often compress best with different
@@ -83,6 +84,75 @@ libraries where you want Compressarr's organising without changing the video its
 If you'd rather Compressarr leave the finished file sitting in Output instead of automatically
 filing it away, that's a Settings-page option ("Move converted files into show/movie folders") —
 see the [Settings Reference](Settings-Reference) page.
+
+### Where files are filed, and Plex editions
+
+Compressarr files a finished episode as `<TV destination>\<Show name>\Season <n>\<file>` and a movie as `<Movie destination>\<Title (Year)>\<file>`. The show name is the
+text in the file name before the season and episode; the movie folder is the file name up to its "(Year)". The file keeps its name.
+
+**Plex editions** (`{edition-Name}`, Plex Pass) work with that layout:
+
+- **Movies:** every edition of a movie shares the one `Title (Year)` folder; the tag stays in the file name, e.g. `Blade Runner (1982) {edition-Final Cut}.mkv`.
+- **TV shows:** Plex puts an edition on the show's top-level folder (it has no per-season or per-episode edition). A file named
+  `Babylon 5 (1994) {edition-Bluray Remaster} - S01E01 - Title.mkv` is filed in `Babylon 5 (1994) {edition-Bluray Remaster}\Season 01\`, next to the ordinary
+  `Babylon 5 (1994)` folder. A tag placed after the episode name stays in the file name only.
+- **A tag on the source show folder works too.** A file in `Input\Babylon 5 (1994) {edition-Bluray Remaster}\Season 01\Babylon 5 (1994) - S01E01 - Midnight.mkv` is filed in
+  `Babylon 5 (1994) {edition-Bluray Remaster}\Season 01\` even though its own name has no tag. Compressarr looks at the file's folder or, when that is a season folder
+  ("Season 01", "Specials"), the one above it; the folder has to be inside the lane's Input folder and be the same show as the file name (so a folder that merely
+  holds several shows is ignored). A tag in the file name itself always wins.
+- The tag has to be exactly Plex's form: `{edition-` then up to 32 characters, then `}`, after the show name and year. Anything else (a missing hyphen,
+  square brackets, a tag before the year) is treated as ordinary text in the name and filed as before.
+
+Compressarr keeps the tag as you wrote it, so name your files the way you want Plex to see them (a renaming tool such as FileBot can add the tag).
+
+### Landing a file in a different lane
+
+Say Sesame Street was dropped in your SD-HD lane's folder but belongs in your Kids library. On the
+Monitor page, use the **Lands in** dropdown on that file's row and choose Kids. When the file
+finishes it is filed into **Kids' TV or Movie library** instead - and nothing else changes: the file
+is **never moved** (so Sonarr/Radarr never see it go missing and can't re-grab it), it still uses
+its own lane's preset (use the per-file preset override to change that), it is staged in its own
+lane's Output folder, keeps its place in the queue, and its source folder is cleaned up against its
+own lane's Input folder. A "↪ Kids" marker beside the lane name shows it is redirected; choosing the
+file's own lane again clears it.
+
+- **If the destination can't be reached** (offline share, full disk) the finished file waits safely
+  in Output and is retried every pass, like any failed move - it is **never** filed in the library you
+  were avoiding.
+- **If you delete the destination lane**, the Lanes page tells you how many queued files point at it.
+  Those files wait in Output (the row shows "Deleted lane - held in Output") until you pick a new
+  destination. A disabled destination lane works fine.
+- **Reports show it**: the HTML report tags each redirected file ("Landed in Kids - redirected from
+  SD-HD") and lists them in a banner, and the History page highlights a run containing redirects in
+  a distinct violet colour - deliberately not red or yellow, since a redirect is your choice, not a
+  problem.
+
+### Home videos and other files that aren't movies or shows
+
+Compressarr only has two places to put a finished file: your **TV Show** folder (for a file with a season and episode in its name) and your **Movie** folder (for
+everything else). A home video, a clip or a recording therefore goes to the Movie folder too, with the lane's movie preset. On the [Monitor](The-Monitor-Page) page
+such a file shows a **camera** icon instead of the film strip, and the report calls it **Video**: it says "no season and episode and no (year) in the name", it does not
+change where the file goes. History counts it with your movies.
+
+Because a movie gets its own folder named after the file up to its "(Year)", and a home video has no year, the folder takes the whole name:
+`<Movie destination>\Beach Day\Beach Day.mkv`. Left in your movie library, those folders will show up in Plex or Jellyfin as movies, or not at all if the library is
+strict about names.
+
+To keep home videos apart, give them a Lane of their own:
+
+1. Make a folder where the videos arrive, for example `D:\Home Videos\To Compress`, separate from where your movies arrive.
+2. On the Lanes page add a Lane (for example **Home Videos**), set **Input** to that folder, and set its **Movie** destination to your home-video library (a folder
+   that Plex or Jellyfin reads as "Other videos" or "Home videos", not your Movies library). Pick the preset you want for it.
+3. Leave the TV Show destination empty, or point it anywhere: only a file with a season and episode would use it.
+
+Everything that arrives in that Lane's Input folder is filed in its own Movie destination, whatever its name looks like.
+
+- **Compressarr can't separate them by name.** If home videos and real movies arrive in the same Input folder, they go to the same Movie destination. Keep them in
+  different Input folders (and so different Lanes).
+- **One stray file:** every row on the Monitor page's queue has a **Lands in** dropdown. Choosing the Home Videos Lane there files that one file in the Home Videos
+  Lane's library; the file keeps using its own Lane's preset and settings, and nothing is moved until it has been compressed.
+- **Folders per file:** each file still gets a folder named after it inside the destination. If you want a year in those folder names, put `(YYYY)` in the file name
+  (a renaming tool can do it).
 
 ## Creating your first Lane
 

@@ -36,4 +36,4 @@ The **About** page shows whether announcements are on and when they were last ch
 
 ## Available in
 
-Announcements are in Compressarr 2.1.10 and in 2.2.
+Announcements are in Compressarr 2.1.10 and in 3.0.

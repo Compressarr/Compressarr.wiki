@@ -83,18 +83,22 @@ Every built-in style and Custom template draw from the same set of tokens:
 |---|---|
 | `{run_number}` | The sequential run number |
 | `{files}` | Files processed this run |
+| `{movie_count}` / `{tv_count}` | How many of those files were movies / TV episodes (they add up to `{files}`) |
+| `{avg_fps}` | A rough average encoding speed for the run, in frames per second (HandBrake's and ffmpeg's own running averages, combined). Left out when no file gave a reading, such as a run of passed-through files |
 | `{saved_gb}` / `{saved_pct}` | Space saved, in GB / as a percent |
 | `{before_gb}` / `{after_gb}` | Total size before/after, in GB |
 | `{duration}` | How long the run took |
 | `{outcome}` | Success / Warning / Error |
 | `{error_count}` / `{warning_count}` | Counts for this run |
 | `{retries_succeeded}` | Files recovered via automatic retry this run |
-| `{report_path}` | Local path to this run's HTML report |
+| `{report_path}` | The web address of this run's report (this computer's name, the web port and the run's number), which opens from any device that can reach this machine |
 | `{today_files}` / `{today_saved_gb}` | Rollup for today so far |
 | `{month_files}` / `{month_saved_gb}` | Rollup for this calendar month so far |
 | `{year_files}` / `{year_saved_gb}` | Rollup for this calendar year so far |
 | `{file_list}` | This run's filenames, one per line |
 | `{machine}` | The machine name (see below), or nothing when it isn't turned on |
+| `{error}` | What went wrong this run, in a few words, such as `Error 102: File move failure` (a count is added when it happened more than once, and "+N more" when there are several kinds); nothing at all on a run with no errors, and in a template of several lines the whole line it is on is left out |
+| `{warning}` | The same for warnings (a file that was converted and filed, but with something to note), such as `Warn 201: Move skipped (already exists)`; nothing at all, and its line left out, when there are none |
 
 `{file_list}` is different from every other token here: it's left out of Minimal, Standard, and
 Detailed on purpose, since it's the only one that can put an actual media filename in front of
@@ -131,6 +135,8 @@ step-by-step walkthrough for every service — Discord, Generic Webhook (which a
 Zapier, Make, n8n, Node-RED, and Home Assistant), Gotify, IFTTT, Notifiarr, ntfy, Pushover,
 Slack, and Telegram.
 
+A token, key or webhook address you save here is a secret: Compressarr never sends it back to your browser, so after saving it shows as a row of dots. Leave the dots to keep it, type to replace it, or empty the box and Save to remove it. **Test** with the dots showing uses the saved value, even if you changed the server address. (They are also left out of an exported configuration unless you ask for them; see **[Settings Reference](Settings-Reference)**.)
+
 ## What information actually gets sent
 
 Every channel receives the same small amount of information: the run number, a short summary like
@@ -138,8 +144,9 @@ Every channel receives the same small amount of information: the run number, a s
 **No filenames, show/movie titles, or folder paths are ever included.**
 
 The one exception is the **Generic Webhook** and **IFTTT** channels specifically, which also
-include the local file path to that run's HTML report — worth knowing if you're pointing one of
-those two at a third-party service, since that path leaves your computer as plain text. Every
+include the link to that run's report (your computer's name and the run's number, such as
+`http://my-pc:1212/api/reports/412`) — worth knowing if you're pointing one of
+those two at a third-party service, since that address leaves your computer as plain text. Every
 other channel never includes it. A digest isn't tied to any single run, so it never includes a
 report path either, regardless of channel type.
 

@@ -38,12 +38,20 @@ move Compressarr somewhere else entirely) — the steps are the same either way.
 Once it finishes, your Lanes, settings, run history, and queue state are all back exactly as they
 were when that backup was made.
 
+The restore brings back your integrations too: the Sonarr, Radarr, TMDb and OMDb keys, your
+notification channels, the web login (username and password) and the **Compressarr API keys** that
+Home Assistant or your scripts use, so nothing has to be re-entered or re-pointed. (Browsers that
+were signed in to the web interface have to sign in again.)
+
 ## Two things worth knowing
 
 - **HandBrake's presets are not included** in a Compressarr backup — they belong to HandBrake
   itself, not Compressarr. If you're restoring onto a fresh HandBrake install too, just click
   **Install/Merge Presets** on the Settings page afterward (covered on the
   [First-Time Setup](First-Time-Setup) page) to add them back.
+- **A backup holds your keys and your login**, so keep the backup folder as private as your
+  settings. (The **Export config** button on the Settings page works differently: its file leaves
+  keys and passwords out unless you tick **Include API keys and passwords**.)
 - A manual backup you trigger yourself with **Backup Now** is just as valid to restore from as an
   automatic one — there's no difference between them.
 

@@ -13,6 +13,17 @@ isn't showing up, something looks stuck, or the queue order doesn't match what y
 
 **The fix is always the same, and it's completely safe: reset the resume file.**
 
+> **Where this is kept (Compressarr 3.0.0-rc.2 and later).** The tracking lives in a small database,
+> `compressarr.state.db`, in Compressarr's data folder (`%AppData%\Compressarr`), not in a file you
+> can open in a text editor. Every change to it is all-or-nothing, so an interrupted run or a power
+> cut leaves it as it was. Earlier versions kept it in `compressarr.resume.json`; the first start of
+> a newer version moves that file's contents into the database and leaves the old file beside it as
+> `compressarr.resume.json.imported`. If the database (or the old file) is ever damaged,
+> Compressarr sets it aside as `compressarr.state.db.damaged` (or `compressarr.resume.json.damaged`),
+> says so in the log, and starts with an empty queue: your folders are scanned again, but queue edits
+> (the order, skips, per-file profile choices) are lost. Backups include the database.
+
+
 1. Go to the **Settings** page and scroll down to the **Maintenance** card.
 2. Click **Reset Resume File**.
 
@@ -46,12 +57,85 @@ or the Live Log on the Monitor page, for the actual reason the file failed befor
 so you can fix the underlying cause (a bad preset name, an unreachable destination folder, etc.)
 if it's likely to happen again.
 
+## Error and warning codes
+
+The HTML report (also shown from the History page) and the `{error}` and `{warning}` notification tokens use numbered codes. Hover over a code in the
+report for its explanation; the report's row also holds the specifics (a path, the reason).
+
+**Errors (ERROR 101 to 114)** - a file or a lane did not get done:
+
+| Code | Short label | What it means |
+|---|---|---|
+| 101 | Encode failed | The encoder failed on the file; its detail log has the reason |
+| 102 | File move failure | The converted file is safe, but the destination folder or drive could not be reached; retried next pass |
+| 103 | Destination disk full | The destination drive is out of space; monitoring stops itself |
+| 104 | File move failure (other) | The move failed for another reason (permissions, a locked file); retried next pass |
+| 105 | No preset set | The lane has no preset for this kind of file (TV or Movie) |
+| 106 | Lane skipped (no preset) | The lane has no TV or Movie preset at all |
+| 107 | Lane skipped (no output folder) | No Output folder, and "write output to the same folder as input" is off |
+| 108 | TV preset not found | The lane's TV preset is not among the profiles |
+| 109 | Movie preset not found | The lane's Movie preset is not among the profiles |
+| 110 | FileBot not found | FileBot is turned on but its path was not found |
+| 111 | Encoded length mismatch | The encoded file's length is far from the source's; it was not kept |
+| 112 | Dolby Vision needs HandBrake | ffmpeg would drop Dolby Vision / HDR10+ and there is no usable HandBrake profile |
+| 113 | Encoder not found | The lane's encoder (HandBrake or ffmpeg) is not installed where Compressarr looks |
+| 114 | HDR would be lost | The profile would lose the file's HDR; the file was not touched |
+
+**Warnings (WARN 201 to 205)** - the file was converted and filed, but something around it did not go as planned:
+
+| Code | Short label | What it means |
+|---|---|---|
+| 201 | Move skipped (already exists) | The collision setting is Skip and the destination already had that file; the result stays in Output |
+| 202 | Companion files not moved | Subtitles or similar could not be moved; they stay in the source folder and are retried |
+| 203 | Arr unmonitor failed | Sonarr or Radarr could not be told to stop monitoring the file |
+| 204 | Cleanup deferred (rescan not confirmed) | The empty source folder is removed on a later pass, once the rescan is confirmed |
+| 205 | Cleanup deferred (cleanup failed) | Removing the empty source folder failed (a locked file, permissions); retried next pass |
+
+## I forgot the web password, or I am locked out of the web interface
+
+By default Compressarr never asks for a password on your own network or on the computer it runs on: only a request from **outside** your network needs the username and password you
+set in **Settings > Security**. So if you forget the password:
+
+- **From your own network or the Compressarr computer:** just open **Settings > Security** and type a new password (no old one is asked for there). Nothing else is needed.
+- **If you chose "Authentication Required: Enabled"** (everyone signs in, even this computer) and cannot get in: on the computer running Compressarr, right-click the tray icon and
+  choose **Turn off web login...** and confirm. This puts the setting back to "Disabled for Local Addresses", so this computer and your network can open Settings > Security and set
+  a new password. Your username and password are kept until you replace them.
+- **For a container or a service** with no tray icon: start Compressarr once with the environment variable `COMPRESSARR_RESET_LOGIN=1`. It does the same, once, and writes a line to
+  the log. Remove the variable afterwards.
+- **Locked out for five minutes:** five wrong passwords from one address lock that address for five minutes. Wait, or sign in from a different address.
+- **"Invalid host" (400):** Settings > Host > Allowed Hosts lists the names Compressarr answers to. `localhost` and `127.0.0.1` always work, so open it from the Compressarr computer
+  and fix the list (or empty it to answer to any name).
+
 ## "Windows protected your PC" during install
 
 Compressarr is signed with a real publisher certificate, but a freshly published release can still
 occasionally trigger this in its first few days, before its download reputation has had time to
 build. This is expected and not a sign anything is wrong. See the full explanation on the
 **[Installation](Installation)** page.
+
+## Smart App Control blocks Compressarr
+
+Smart App Control (Windows 11) only lets a program load files that are signed by a trusted publisher. From 3.0 every
+program file in the installer is signed, Compressarr's own files and the libraries it bundles, and so is the uninstaller.
+Earlier builds signed only the main program and the installer, so Smart App Control refused to load the rest and Compressarr
+would not start (the Windows event log showed a block on `Compressarr.Desktop.dll`). Install the current release over it.
+
+**The encoders are the exception.** The programs that do the encoding are not Compressarr's and are not signed by anyone: neither
+the HandBrakeCLI that Compressarr downloads on the Encoder page (or the one HandBrake's own installer puts in Program Files)
+nor the ffmpeg it downloads (BtbN's build). Because of that, Smart App Control may show a notice the first time Compressarr
+starts after an installation: "Part of this app has been blocked ... we can't confirm who published HandBrakeCLI.exe that the
+app tried to load". In testing that notice appeared once and did not come back: Check Version, Check/Install, an encode,
+running HandBrakeCLI directly and restarting Compressarr all worked afterwards (Smart App Control checks a file it has not
+seen with Microsoft's reputation service, and lets it through once it knows it). ffmpeg showed no notice either. If
+a block does keep coming back, Smart App Control cannot be allowed per program; the choice is to turn it off in Windows
+Security > App & browser control > Smart App Control settings. Note that it is on only if it was on when Windows was
+installed, and once turned off it cannot be turned back on without reinstalling Windows.
+
+To see exactly what was blocked, run this in PowerShell and look for a Compressarr or ffmpeg file name:
+
+```powershell
+Get-WinEvent -LogName 'Microsoft-Windows-CodeIntegrity/Operational' -MaxEvents 300 | Where-Object { $_.Id -in 3033,3034,3077 } | Select-Object TimeCreated, Message | Format-List
+```
 
 ## "You must install or update .NET to run this application"
 
@@ -110,8 +194,8 @@ unsure why it didn't match.
 ## Reset Lanes / Clear Configuration
 
 > [!NOTE]
-> In Compressarr 2.2 (beta) these, and the other red buttons (Clear Logs, Clear History, Purge Logs &
-> Reports, Clear All), are hidden until you click **Advanced** in the top bar. See
+> In Compressarr 3.0 these, and the other red buttons (Clear Logs, Clear History, Purge Logs &
+> Report Copies, Clear All), are hidden until you click **Advanced** in the top bar. See
 > **[Advanced Options](Advanced-Options)**.
 
 Two more buttons live in the same Maintenance card, for more drastic resets:

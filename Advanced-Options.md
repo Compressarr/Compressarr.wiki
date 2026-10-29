@@ -1,7 +1,7 @@
 # Advanced Options
 
 > [!NOTE]
-> This page describes **Compressarr 2.2** (currently in beta). Compressarr 2.1 has no Advanced
+> This page describes **Compressarr 3.0**. Compressarr 2.1 has no Advanced
 > button - everything described here is simply always visible there.
 
 Some options are rarely needed, and a few of them (the "delete my logs" kind) are easy to click by
@@ -32,7 +32,7 @@ A few things worth knowing:
 
 | Page | What's under Advanced |
 |---|---|
-| **Settings** | The six destructive buttons in the **Maintenance** card: **Clear Logs**, **Clear History**, **Purge Logs & Reports**, **Clear All**, **Reset Lanes** and **Clear Configuration**. |
+| **Settings** | The six destructive buttons in the **Maintenance** card: **Clear Logs**, **Clear History**, **Purge Logs & Report Copies**, **Clear All**, **Reset Lanes** and **Clear Configuration**. |
 | **Encoder** | The **Download channel** for ffmpeg (Stable or Latest). See **[The ffmpeg Download Channel](ffmpeg-Download-Channel)**. |
 
 With Advanced off, the Maintenance card shows just two buttons: **Reset Resume File** and

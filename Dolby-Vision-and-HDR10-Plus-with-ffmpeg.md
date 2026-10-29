@@ -1,7 +1,7 @@
 # Dolby Vision and HDR10+ with ffmpeg
 
 > [!NOTE]
-> This page describes **Compressarr 2.2** (currently in beta). ffmpeg support doesn't exist in Compressarr 2.1.
+> This page describes **Compressarr 3.0**. ffmpeg support doesn't exist in Compressarr 2.1.
 
 Some 4K files carry extra "dynamic" HDR information on top of ordinary HDR10: **Dolby Vision** or **HDR10+**. ffmpeg's
 H.265 and AV1 encoders cannot carry that information through, so a file encoded with ffmpeg loses it. HandBrake can keep it.
