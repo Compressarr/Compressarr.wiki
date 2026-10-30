@@ -90,7 +90,7 @@ report for its explanation; the report's row also holds the specifics (a path, t
 | 203 | Arr unmonitor failed | Sonarr or Radarr could not be told to stop monitoring the file |
 | 204 | Cleanup deferred (rescan not confirmed) | The empty source folder is removed on a later pass, once the rescan is confirmed |
 | 205 | Cleanup deferred (cleanup failed) | Removing the empty source folder failed (a locked file, permissions); retried next pass |
-| 206 | Source changed, kept | The file at the source's path was not the one that was converted (Sonarr/Radarr replaced it, or a new release was copied in meanwhile), so it was kept and is queued as new work |
+| 206 | Source changed, kept | The file at the source's path was not the one that was converted (Sonarr/Radarr replaced it, or a new release was copied in meanwhile), or could not be confirmed to be it, so it was kept; a different file is queued as new work |
 | 207 | Source outside Input, kept | The original is not inside the lane's Input folder any more (the setting was changed while the work waited); the result was filed, the original and its companions were left where they are |
 
 ## "The settings database could not be opened" (503)
