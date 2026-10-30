@@ -204,7 +204,7 @@ Two related but different things live here:
   conflicts with something else on your machine; changing it requires restarting Compressarr.
 - **Allowed Hosts** — an optional comma-separated list of the names and addresses Compressarr should
   answer to, for example `compressarr, compressarr.example.com, 192.168.0.100`. Leave it empty to
-  answer to an IP address, `localhost`, a computer name and `.local` / `.lan` / `.home` names - but not to a
+  answer to an IP address, `localhost`, a computer name and `.local` / `.lan` / `.home` / `.ts.net` (Tailscale) names - but not to a
   domain name such as `compressarr.example.com`, which has to be listed. It guards against a web page that
   points its own name at your network address. `localhost` and `127.0.0.1` always work, so you cannot lock
   yourself out of the computer running Compressarr. A request for a name that is not allowed gets a "400 Invalid host" answer

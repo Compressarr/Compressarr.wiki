@@ -103,7 +103,7 @@ set in **Settings > Security**. So if you forget the password:
 - **For a container or a service** with no tray icon: start Compressarr once with the environment variable `COMPRESSARR_RESET_LOGIN=1`. It does the same, once, and writes a line to
   the log. Remove the variable afterwards.
 - **Locked out for five minutes:** five wrong passwords from one address lock that address for five minutes. Wait, or sign in from a different address.
-- **"Invalid host" (400):** Compressarr answers to an IP address, `localhost`, a computer name and `.local` / `.lan` / `.home` names, plus anything listed in Settings > Host > Allowed Hosts. Open it by IP address (or from the Compressarr computer, where `localhost` always works)
+- **"Invalid host" (400):** Compressarr answers to an IP address, `localhost`, a computer name and `.local` / `.lan` / `.home` / `.ts.net` (Tailscale) names, plus anything listed in Settings > Host > Allowed Hosts. Open it by IP address (or from the Compressarr computer, where `localhost` always works)
   or add the domain name you use to the list.
 
 ## "Windows protected your PC" during install
