@@ -81,7 +81,7 @@ report for its explanation; the report's row also holds the specifics (a path, t
 | 113 | Encoder not found | The lane's encoder (HandBrake or ffmpeg) is not installed where Compressarr looks |
 | 114 | HDR would be lost | The profile would lose the file's HDR; the file was not touched |
 
-**Warnings (WARN 201 to 205)** - the file was converted and filed, but something around it did not go as planned:
+**Warnings (WARN 201 to 206)** - the file was converted and filed, but something around it did not go as planned:
 
 | Code | Short label | What it means |
 |---|---|---|
@@ -90,6 +90,14 @@ report for its explanation; the report's row also holds the specifics (a path, t
 | 203 | Arr unmonitor failed | Sonarr or Radarr could not be told to stop monitoring the file |
 | 204 | Cleanup deferred (rescan not confirmed) | The empty source folder is removed on a later pass, once the rescan is confirmed |
 | 205 | Cleanup deferred (cleanup failed) | Removing the empty source folder failed (a locked file, permissions); retried next pass |
+| 206 | Source changed, kept | The file at the source's path was not the one that was converted (Sonarr/Radarr replaced it, or a new release was copied in meanwhile), so it was kept and is queued as new work |
+
+## "The settings database could not be opened" (503)
+
+Sign-in settings, the API keys and the queue live in one database file (`compressarr.state.db`). If something holds it (a virus scanner, a full or unplugged disk), Compressarr
+tries again every 30 seconds. Meanwhile it never lets anyone in who the sign-in setting would have kept out: **this computer** still works, and every other address gets this message with a
+"try again" hint. Once the file can be opened again the real settings apply at once, and any queue edits made in the meantime are merged back (the stand-in file is kept as
+`compressarr.resume.json.recovered`). If it keeps happening, check that the data folder is writable and not being locked by a backup or sync tool.
 
 ## I forgot the web password, or I am locked out of the web interface
 
