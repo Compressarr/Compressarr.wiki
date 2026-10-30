@@ -11,7 +11,7 @@ Where Compressarr's encoding tools are set up. (In 2.1 and earlier the HandBrake
 - **At a glance** - whether HandBrake and ffmpeg are found, their versions, how many profiles each
   has, and which lanes use each.
 - **HandBrake** - the `HandBrakeCLI.exe` path (**Check/Install** finds an existing copy or
-  downloads one into Compressarr's own folder) and **Extra CLI options** added to every HandBrake
+  downloads one into Compressarr's own folder, after checking it against the SHA-256 GitHub publishes for it - with none, or a mismatch, nothing is installed) and **Extra CLI options** added to every HandBrake
   encode. There is no presets.json path any more: HandBrake is handed Compressarr's own profiles.
 - **ffmpeg (experimental)** - see [ffmpeg](#ffmpeg-experimental) below.
 

@@ -64,7 +64,7 @@ curl -H "X-Api-Key: cmpk_..." http://COMPRESSARR_HOST:1212/api/v1/whoami
 | 429 | `too_many_attempts` | Five wrong keys from one address: it is ignored for a minute (`Retry-After` says how long) |
 | 503 | `history_unavailable` | The history database could not be opened |
 
-If you set **Allowed Hosts** in Settings > Host, the address you call must use one of those names, or the answer is a plain-text `400 Invalid host`.
+If you set **Allowed Hosts** in Settings > Host, the address you call must use one of those names, or the answer is a plain-text `400 Invalid host`. (With the list empty, the Automation API answers to any name.)
 
 ## The calls
 
