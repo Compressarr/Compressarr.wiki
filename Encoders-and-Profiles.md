@@ -95,7 +95,7 @@ profile. ffmpeg has counterparts of the same names, plus an NVENC one.
 **Compressarr SD-HD** - for standard and HD sources. Encodes to H.265 (x265, 10-bit, Main10
 profile) at a constant quality slider of 24, using the "veryfast" encoder preset with two-pass
 encoding (turbo first pass). Audio is mixed down to E-AC3 (Dolby Digital Plus) at 512 kbps,
-supporting up to 7.1 channels. Also auto-crops black bars, keeps English subtitles, and
+supporting up to 5.1 channels. Also auto-crops black bars, keeps English subtitles, and
 preserves chapter markers.
 
 **Compressarr UHD AV1** - for 4K/UHD sources. Encodes to AV1 (SVT-AV1, 10-bit, Main profile) at
