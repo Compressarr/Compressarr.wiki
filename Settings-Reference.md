@@ -45,7 +45,7 @@ rename shows an amber **Unmatched** badge in the Monitor page's queue instead of
 
 ## Processing
 
-Controls *how* files get compressed and handled, across every Lane:
+Controls *how* files get compressed and handled, across every Lane (a Lane can have its own copy of these instead: Lanes page > Advanced > *Processing for this lane*; this card then does not affect it, and the card says which Lanes those are):
 
 - **Video extensions** — which file types count as "video" and get picked up (e.g. `mkv, avi,
   mp4, mpg, ts, m4v`). Add more if you use a format not listed.

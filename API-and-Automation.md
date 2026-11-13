@@ -139,7 +139,7 @@ Parameters: `lane` (a lane's id or name), `status` (`pending`, `skipped` or `err
   "total": 5, "page": 1, "pageSize": 100,
   "items": [
     { "position": 1, "laneId": "lane1", "lane": "Movies", "file": "Inception (2010).mkv", "type": "movie", "status": "pending", "preset": "Compressarr SD-HD",
-      "engine": "handbrake", "sizeGb": 4.812, "passthrough": false, "resumed": false, "unmatched": false, "landsInLane": "Movies" }
+      "engine": "handbrake", "sizeGb": 4.812, "passthrough": false, "resumed": false, "unmatched": false, "landsInLane": "Movies", "priority": "normal" }
   ]
 }
 ```

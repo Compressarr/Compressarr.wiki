@@ -88,6 +88,20 @@ the error so Compressarr can pick the file up again fresh on its next scan, with
 file itself. (If your queue is showing something confusing or stuck and none of this fixes it, see
 [Troubleshooting](Troubleshooting) for how to reset it completely.)
 
+### Change all
+
+The **Change all...** button above the queue changes the **profile** and/or where the finished files **land** for every waiting file at once, or only for one lane's files. Pick a
+profile (or *Use each lane's own profile*), a lane (or *Each file's own lane*), or leave either as it is. Files being encoded, files with an error and files whose lane's encoder
+does not have the chosen profile keep what they have, and nothing changes position.
+
+### Priority
+
+A show that arrives with 30 episodes can keep newer content waiting. **Queue priority** rules (Lanes page, at the bottom) place a show **higher** or **lower** when its files first
+arrive: a rule matches when the show or movie title contains your text, or when the file or its folder carries a TMDb id such as `{tmdb-1396}` (nothing is looked up online). Files of the
+same level keep their arrival order, a file you moved by hand stays where you put it, and the file being encoded always finishes first. The 3-dot menu on a row has **Raise / Lower
+priority for this show**, which makes the rule for you; a **Raised** or **Lowered** badge shows on its rows. **Apply to waiting files** (on the Lanes page) re-sorts what is already
+queued, once. The first matching rule wins.
+
 ## Live Log
 
 The black panel at the bottom shows a live, scrolling log of what Compressarr's doing —

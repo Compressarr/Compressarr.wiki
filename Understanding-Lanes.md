@@ -67,6 +67,33 @@ libraries where you want Compressarr's organising without changing the video its
 - **Disk space:** it's a copy, so the Output step needs room for the copy until the original is removed, and with "keep the
   source" you end up with two copies of the file.
 
+### Processing for this lane (Advanced)
+
+By default every lane handles its files the way **Settings > Processing** says. With **Advanced** on, each lane has a section *Processing for this lane*: untick **Use the global
+settings** and the lane gets **its own copy** of the global values at that moment (delete mode, move, collision, minimum size, video types, title tag, companion extensions
+and unmatched action). From then on later changes on the Settings page do not reach that lane. Tick the box again to go back to the global settings (the lane's own values are
+discarded).
+
+- The per-run file limit and *Write output to same folder as input* always stay global.
+- The lane that **owns** a file decides what happens to it, including a file that "lands in" another lane's library.
+- A lane with its own settings shows a **Custom processing** chip even with Advanced off, and Settings > Processing says which lanes ignore it.
+- Be careful with **Maintain** versus **Recycle/Delete**: one lane can keep its sources while the others recycle theirs. Rolling back to an older Compressarr drops the lane's own
+  settings, so a lane set to Maintain would start recycling its sources.
+
+### Track in History (Advanced)
+
+Each lane has **Track in History** (always visible on a Videos lane):
+
+| Choice | What is recorded |
+|---|---|
+| **Full tracking** | Everything, as always. |
+| **Errors and warnings only** | Only files that fail or finish with a warning. A file that converts cleanly leaves no row in History or the report, no savings, no count, no notification and no file name in the log. |
+| **None** | Nothing: no run (a run number is not used up), no History, no report section, no notification, no file names in the log. |
+
+The live log on the [Monitor page](The-Monitor-Page) still shows everything while it happens; only the log **file** leaves the names out, and an error keeps its lines so a failure can
+still be troubleshot. A successful encode's HandBrake detail log is never kept for such a lane. A failed file stays in the Monitor queue as an error until you remove it, and the queue
+still remembers a source that was kept (Maintain) so it is not converted twice.
+
 ## How a file actually moves through a Lane
 
 ```
@@ -127,32 +154,25 @@ file's own lane again clears it.
   a distinct violet colour - deliberately not red or yellow, since a redirect is your choice, not a
   problem.
 
-### Home videos and other files that aren't movies or shows
+### Home videos and other files that aren't movies or shows: the Videos lane
 
-Compressarr only has two places to put a finished file: your **TV Show** folder (for a file with a season and episode in its name) and your **Movie** folder (for
-everything else). A home video, a clip or a recording therefore goes to the Movie folder too, with the lane's movie preset. On the [Monitor](The-Monitor-Page) page
-such a file shows a **camera** icon instead of the film strip, and the report calls it **Video**: it says "no season and episode and no (year) in the name", it does not
-change where the file goes. History counts it with your movies.
-
-Because a movie gets its own folder named after the file up to its "(Year)", and a home video has no year, the folder takes the whole name:
-`<Movie destination>\Beach Day\Beach Day.mkv`. Left in your movie library, those folders will show up in Plex or Jellyfin as movies, or not at all if the library is
-strict about names.
-
-To keep home videos apart, give them a Lane of their own:
+A home video, a clip or a recording is not a movie or a show, so give it a **Videos lane**: on the Lanes page click **Add videos lane**.
 
 1. Make a folder where the videos arrive, for example `D:\Home Videos\To Compress`, separate from where your movies arrive.
-2. On the Lanes page add a Lane (for example **Home Videos**), set **Input** to that folder, and set its **Movie** destination to your home-video library (a folder
-   that Plex or Jellyfin reads as "Other videos" or "Home videos", not your Movies library). Pick the preset you want for it.
-3. Leave the TV Show destination empty, or point it anywhere: only a file with a season and episode would use it.
+2. Set the lane's **Input** to it, pick its one **Profile**, and set its **Destination path** to your home-video library (a folder that Plex or Jellyfin reads as "Other
+   videos" or "Home videos", not your Movies library).
 
-Everything that arrives in that Lane's Input folder is filed in its own Movie destination, whatever its name looks like.
+What a Videos lane does differently:
 
-- **Compressarr can't separate them by name.** If home videos and real movies arrive in the same Input folder, they go to the same Movie destination. Keep them in
-  different Input folders (and so different Lanes).
-- **One stray file:** every row on the Monitor page's queue has a **Lands in** dropdown. Choosing the Home Videos Lane there files that one file in the Home Videos
-  Lane's library; the file keeps using its own Lane's preset and settings, and nothing is moved until it has been compressed.
-- **Folders per file:** each file still gets a folder named after it inside the destination. If you want a year in those folder names, put `(YYYY)` in the file name
-  (a renaming tool can do it).
+- **Everything in it is a video**, whatever its name looks like (even `Holiday S01E02.mkv` or `Cake (2024).mkv`). The Monitor page shows the camera icon and the report says
+  **Video**. There is no TV column.
+- **Flat filing.** A finished clip goes straight into the destination path under its own name: `<Destination>\Beach Day.mkv`, no folder per file. If a clip with that name is
+  already there it becomes `Beach Day (2).mkv` (the lane starts with its own processing set to Rename, so nothing is ever overwritten).
+- **Never sent anywhere.** Not to FileBot (it would rename your home videos as movies), not to Sonarr or Radarr, and its file names are never sent to TMDb for a poster.
+- **Counted on its own.** History, the report, notifications (`{video_count}`) and the API count videos separately from movies and TV.
+- **One stray file:** every row on the queue has a **Lands in** dropdown. Choosing a Videos lane there files that file flat in the Videos lane's destination.
+
+A Videos lane can use everything else a lane can: its own processing settings and **Track in History** (below), which is the usual way to keep private clips out of History.
 
 ## Creating your first Lane
 

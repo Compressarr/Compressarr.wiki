@@ -73,6 +73,17 @@ running as an installed app (PWA), which has no browser chrome of its own to clo
 *(This particular example is representational test data, not a real film — your own results will
 depend on your source files, hardware, and chosen preset.)*
 
+### Save, Share and the trash can
+
+A report opened in the browser has **Save** (downloads it as a file) and **Share**: *Copy link* (it only works for people who can reach your Compressarr), *Share with an app* (when the
+browser offers it), *Email a summary*, **Save a copy without file names** and **View without file names**. That copy replaces every file name, path and message with "Removed" and keeps the
+counts, sizes, savings, error codes and profiles, which is what support or a forum post usually needs. These buttons are not part of a saved file and are hidden when you print.
+
+The **trash can** at the end of a file's row removes that file from History: its name, path and any failure, warning or Sonarr/Radarr message become "Removed", and the HandBrake detail
+log it pointed to is deleted. Its sizes, time and savings **stay in every total**, so no figure moves and no run number is lost. A run whose problem files have all been removed no longer
+appears in the unseen errors list or the sidebar badges. Saved report copies, log files and notifications already sent are not changed. For files you never want recorded, use a lane's
+**Track in History** (see [Understanding Lanes](Understanding-Lanes)).
+
 ### Choosing which reports to list
 
 The **Reports** card has the same period buttons as the Overview: **All time**, **Last year**, **Last 30 days**, **Last 7 days** and

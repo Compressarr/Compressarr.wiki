@@ -227,3 +227,12 @@ often the fastest way to get help.
 ## What's next
 
 See **[Updating Compressarr](Updating-Compressarr)** to keep your install current.
+
+## If Compressarr stopped in the middle of a file
+
+A crash, a power cut or a kill while a file is being **filed** (after its encode finished) is picked up again on the next pass: Compressarr keeps a short journal of how far it got. An encode
+that was waiting in Output is routed, a video that was already filed gets its original dealt with the way **Settings > Processing** says (only if it is still the file that was converted), its
+companion files moved, the Sonarr/Radarr rescan confirmed and the source folder tidied, and nothing is encoded again. The log says "Finishing '...', which was interrupted".
+
+Two cases are not covered: with *Move converted files* turned off the result already sits in Output and nothing further is journalled, and a power cut during the encode itself loses that
+encode (the source is still there and is converted again). If a pass was interrupted, it is still worth a look at the Output folder and the source folder for leftovers.
