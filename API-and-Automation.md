@@ -144,7 +144,7 @@ Parameters: `lane` (a lane's id or name), `status` (`pending`, `skipped` or `err
 }
 ```
 
-`position` is the file's place in the whole queue, whatever the filter. `type` is `tv`, `movie` or `video` (see above). `unmatched` is true when FileBot could not match the file. `landsInLane` is the lane whose library it will land
+`position` is the file's place in the whole queue, whatever the filter. `type` is `tv`, `movie` or `video` (see above). `unmatched` is true when FileBot or the TMDB renamer could not match the file. While **Do not process unmatched files** is on, such a file is waiting and not being compressed, so it counts and shows as `skipped`, not `pending`. `landsInLane` is the lane whose library it will land
 in (it differs from `lane` for a file you sent to another lane).
 
 ### GET /api/v1/lanes

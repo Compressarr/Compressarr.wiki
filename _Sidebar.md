@@ -11,6 +11,7 @@
 
 **Reference**
 - [Settings Reference](Settings-Reference)
+- [Renaming Files with TMDB](Renaming-Files-with-TMDB)
 - [Configuration File Reference](Configuration-File-Reference)
 - [Notifications](Notifications)
 - [Configuring Notifications](Configuring-Notifications)

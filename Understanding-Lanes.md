@@ -52,7 +52,7 @@ them, which opens a folder picker so you don't have to type paths out by hand.
 
 Each **Profile** dropdown (Movie and TV) has one extra choice at the top, **Passthrough (no re-encode)**. A file given it is
 **copied** instead of being compressed, and everything else Compressarr does still happens: it's filed into your Movie/TV
-folders, renamed if you use FileBot, its source is deleted, recycled or kept according to your Settings, companion files
+folders, renamed if you use FileBot or the [TMDB renamer](Renaming-Files-with-TMDB), its source is deleted, recycled or kept according to your Settings, companion files
 (subtitles, artwork) move with it, Sonarr/Radarr are told, and the title tag is cleared if you've turned that on. It's for
 libraries where you want Compressarr's organising without changing the video itself.
 
@@ -168,7 +168,7 @@ What a Videos lane does differently:
   **Video**. There is no TV column.
 - **Flat filing.** A finished clip goes straight into the destination path under its own name: `<Destination>\Beach Day.mkv`, no folder per file. If a clip with that name is
   already there it becomes `Beach Day (2).mkv` (the lane starts with its own processing set to Rename, so nothing is ever overwritten).
-- **Never sent anywhere.** Not to FileBot (it would rename your home videos as movies), not to Sonarr or Radarr, and its file names are never sent to TMDb for a poster.
+- **Never sent anywhere.** Not to FileBot or the TMDB renamer (they would rename your home videos as movies), not to Sonarr or Radarr, and its file names are never sent to TMDb for a poster.
 - **Counted on its own.** History, the report, notifications (`{video_count}`) and the API count videos separately from movies and TV.
 - **One stray file:** every row on the queue has a **Lands in** dropdown. Choosing a Videos lane there files that file flat in the Videos lane's destination.
 

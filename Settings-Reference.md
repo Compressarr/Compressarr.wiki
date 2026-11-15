@@ -28,6 +28,8 @@ to the free [FileBot](https://www.filebot.net/) tool to rename and organize file
 against TheTVDB (TV) and TheMovieDB (Movies) — right before Compressarr scans a Lane's Input
 folder each pass.
 
+> Since 3.2 there is a second, built-in way to do the same job with no program to buy: see **Rename with TMDB** below and [Renaming Files with TMDB](Renaming-Files-with-TMDB). Only one of the two can be on.
+
 - **FileBot Enabled** — the master switch for this whole feature. Off by default.
 - **FileBot path** — where `filebot.exe` is installed.
 - **Fix Network** — if a run's log shows "Unable to establish loopback connection" under FileBot,
@@ -41,7 +43,25 @@ folder each pass.
 
 TV and Movies each get their own toggle and Arguments — deliberately separate, since one shared
 argument string can't safely serve both content types at once. A file FileBot couldn't confidently
-rename shows an amber **Unmatched** badge in the Monitor page's queue instead of failing silently.
+rename shows an amber **Unmatched** badge in the Monitor page's queue instead of failing silently, and can be matched by hand from its menu (see [Renaming Files with TMDB](Renaming-Files-with-TMDB#unmatched-files-match-fix-match-restore-leave-as-is)).
+
+## Rename with TMDB (built-in alternative to FileBot)
+
+Looks each file in a Lane's Input folder up on [The Movie Database](https://www.themoviedb.org/) and renames it in place, right before Compressarr scans the folder each pass. No program to buy. It
+uses the **TMDB API Key** entered on the Queue Posters card (below), so it needs that key. Everything about how it decides, what the names look like and what to do with a file it could not place is on
+[Renaming Files with TMDB](Renaming-Files-with-TMDB).
+
+- **Rename with TMDB** — the switch. Off by default. Turning it on turns **FileBot Enabled** off, and the other way round: only one renamer runs. If you save with both on, the page warns and FileBot is the one that runs.
+- **Language** — the language TMDB gives titles and episode names in (`en-US`, `de-DE`, `fr-FR`...).
+- **TV episode numbering** — `S01E02` or `1x02`.
+- **Add the TMDB id to movie names** — adds Plex's `{tmdb-123}` tag to a movie's file name.
+- **Preview Renames** — shows what the first 40 files of each Lane would be called, without renaming anything.
+
+## Unmatched Files
+
+- **Do not process unmatched files** — a file the renamer (FileBot or TMDB) could not place stays in the queue, marked **Held**, and is not compressed until you **Match** it or choose **Leave as is** from
+  its menu on the Monitor page. Off by default: an unmatched file is compressed under the name it has. See
+  [Renaming Files with TMDB](Renaming-Files-with-TMDB#do-not-process-unmatched-files).
 
 ## Processing
 

@@ -63,8 +63,9 @@ Each row shows:
   which Lane each file belongs to.
 - A colored badge: **New** (never seen before), **Resumed** (Compressarr is picking back up after
   being interrupted), **Skipped** (see below), **Error** (the last attempt failed), or **Unmatched**
-  (only if FileBot pre-processing is on — FileBot couldn't confidently rename this file, so it was
-  left as-is).
+  (only if FileBot or the TMDB renamer is on — it couldn't confidently rename this file, so it was
+  left as-is), or **Held** (an Unmatched file while **Do not process unmatched files** is on: it waits, dimmed, until you
+  match it or leave it as is). See [Renaming Files with TMDB](Renaming-Files-with-TMDB).
 - The Lane name, filename, and file size. A small icon sits just left of the filename showing how Compressarr
   classified the file: a **TV** when the name has a season and episode (`S02E07` or `2x07`), a **film strip** when it
   has a `(year)` like `Inception (2010)`, and a **camera** for any other video (a home video, a clip). Such a file
@@ -74,6 +75,9 @@ Each row shows:
 - A dropdown showing which preset will be used for that file. You can click it and pick a
   different preset just for that one file, without changing the Lane's overall default.
 - A **⋮** (three-dot) button opening a small menu with:
+  - **Match…** — only on an Unmatched file, and only with a TMDB key saved (Settings > Queue Posters). Opens a dialog that searches TMDB, so you can pick the right film or show and rename the file to it.
+  - **Fix match…** — only on a file that was renamed (by the TMDB renamer, a Match, or FileBot). The same dialog, starting from the file's original name; it can also **Restore original name**.
+  - **Leave as is** — only on an Unmatched file. Clears the badge without renaming (and releases a Held file). Works without a TMDB key.
   - **Skip** — leaves the file in the queue (dimmed, so you can still see it) but Compressarr will
     never actually compress it until you un-skip it from the same menu.
   - **Move to top** / **Move to bottom** — jumps the file to the very front or back of the whole

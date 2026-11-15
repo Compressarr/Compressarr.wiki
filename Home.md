@@ -37,6 +37,7 @@ Once you're up and running, these pages are here whenever you need them:
 - **[The Scheduler Page](The-Scheduler-Page)** — run encodes at a gentler priority by day, or only at night
 - **[Encoders and Profiles](Encoders-and-Profiles)** — HandBrake, the optional ffmpeg encoder, and the profiles that define every encode
 - **[Settings Reference](Settings-Reference)** — what every setting on the Settings page does, including the web login and API keys
+- **[Renaming Files with TMDB](Renaming-Files-with-TMDB)** — tidy messy file names without buying FileBot, and fix a wrong match from the queue
 - **[Notifications](Notifications)** — getting a message on your phone/Discord/Slack/etc. when a run finishes
 - **[Configuration File Reference](Configuration-File-Reference)** — what is in the settings file, for people who want to look
 - **[History Page](History-Page)** — your compression stats over time, and how to read a report

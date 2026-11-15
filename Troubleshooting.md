@@ -62,7 +62,7 @@ if it's likely to happen again.
 The HTML report (also shown from the History page) and the `{error}` and `{warning}` notification tokens use numbered codes. Hover over a code in the
 report for its explanation; the report's row also holds the specifics (a path, the reason).
 
-**Errors (ERROR 101 to 114)** - a file or a lane did not get done:
+**Errors (ERROR 101 to 115)** - a file or a lane did not get done:
 
 | Code | Short label | What it means |
 |---|---|---|
@@ -80,8 +80,9 @@ report for its explanation; the report's row also holds the specifics (a path, t
 | 112 | Dolby Vision needs HandBrake | ffmpeg would drop Dolby Vision / HDR10+ and there is no usable HandBrake profile |
 | 113 | Encoder not found | The lane's encoder (HandBrake or ffmpeg) is not installed where Compressarr looks |
 | 114 | HDR would be lost | The profile would lose the file's HDR; the file was not touched |
+| 115 | TMDB key missing | The TMDB renamer is turned on but there is no TMDB API key, so nothing was renamed; the lane still ran |
 
-**Warnings (WARN 201 to 207)** - the file was converted and filed, but something around it did not go as planned:
+**Warnings (WARN 201 to 208)** - the file was converted and filed, but something around it did not go as planned:
 
 | Code | Short label | What it means |
 |---|---|---|
@@ -92,6 +93,7 @@ report for its explanation; the report's row also holds the specifics (a path, t
 | 205 | Cleanup deferred (cleanup failed) | Removing the empty source folder failed (a locked file, permissions); retried next pass |
 | 206 | Source changed, kept | The file at the source's path was not the one that was converted (Sonarr/Radarr replaced it, or a new release was copied in meanwhile), or could not be confirmed to be it, so it was kept; a different file is queued as new work |
 | 207 | Source outside Input, kept | The original is not inside the lane's Input folder any more (the setting was changed while the work waited); the result was filed, the original and its companions were left where they are |
+| 208 | Source could not be removed, kept | The result was filed, but the original could not be removed (a locked file, permissions, antivirus). It is kept and noted as converted, so it is not converted again; delete it yourself once whatever holds it lets go |
 
 ## "The settings database could not be opened" (503)
 
@@ -194,11 +196,30 @@ Settings to apply FileBot's own recommended fix, then try again.
 
 ## A queued file shows an "Unmatched" badge
 
-Only appears when FileBot pre-processing is on. It means FileBot ran against that file but
-couldn't confidently match/rename it - the file is left exactly as it was and still gets
-compressed and filed normally, just under its original name. Check that file's name against
-what FileBot's TV/Movie Arguments expect, or verify it manually in FileBot itself if you're
-unsure why it didn't match.
+Only appears when a renamer is on (FileBot, or the built-in [TMDB renamer](Renaming-Files-with-TMDB)). It means the renamer ran against that file but
+couldn't confidently match it - the file is left exactly as it was and, unless **Do not process unmatched files** is on (then it shows **Held** and waits),
+still gets compressed and filed normally, just under its original name.
+
+The quickest fix is the row's **⋮** menu: **Match…** (needs the TMDB key) lets you pick the right film or show yourself, and **Leave as is** clears the badge
+for a file that TMDB simply doesn't know. With the TMDB renamer the usual reasons are a **movie with no year** in its name (add `(2010)`), a show whose name
+fits **more than one** series (a year or a `US`/`UK` tag in the name settles it), or an **episode TMDB doesn't have**. With FileBot, check the name against what
+FileBot's TV/Movie Arguments expect.
+
+## The TMDB renamer renamed nothing
+
+- **ERROR 115 in the report, or a Settings warning on the key**: there is no TMDB API key. Enter one under **Queue Posters** on the Settings page; the renamer uses that same key.
+- **The log says "TMDB rejected the API key"**: the key is wrong or was revoked. Use **Test Key** on the Queue Posters card, or get a new one from your TMDB account (Settings > API).
+- **The log says "TMDB could not be reached"**: no internet, or TMDB is having trouble. The files are tried again on the next pass and are not marked Unmatched. If **Do not process unmatched files** is on, they
+  wait that pass too.
+- **Nothing happens at all**: check that **Rename with TMDB** is on and **FileBot Enabled** is off (FileBot wins if both are on), and that the lane is not a **Videos lane** (those are never renamed).
+- **A file keeps its old name though TMDB knows the film**: the new name was already taken by another file (nothing is overwritten), or you matched it by hand earlier (the renamer never overrules that). Use
+  **Preview Renames** on the Settings page to see what it would do and why.
+
+## A file was matched to the wrong film or show
+
+Open its **⋮** menu and choose **Fix match…** (or **Restore original name** inside it to undo the rename completely). If a whole show was matched wrongly, tick *Also match the other waiting episodes* to
+correct them together. This only works while the file is still waiting in the queue; once it has been compressed and moved into your library, rename it there. See
+[Renaming Files with TMDB](Renaming-Files-with-TMDB#unmatched-files-match-fix-match-restore-leave-as-is).
 
 ## Reset Lanes / Clear Configuration
 

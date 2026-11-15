@@ -28,6 +28,13 @@ This shows the shipped defaults. Lanes start empty; add your own from the Lanes 
     "MovieEnabled": true,
     "MovieArgs": ""
   },
+  "TmdbRename": {
+    "Enabled": false,
+    "Language": "en-US",
+    "Numbering": "S00E00",
+    "AddMovieTmdbId": false
+  },
+  "HoldUnmatchedFiles": false,
   "Lanes": [],
   "Processing": {
     "VidTypes": ["mkv", "avi", "mp4", "mpg", "ts", "m4v"],
@@ -86,6 +93,7 @@ This shows the shipped defaults. Lanes start empty; add your own from the Lanes 
 
 - **Schedule** is written by the [Scheduler page](The-Scheduler-Page): `Mode` is `Everyday`, `WeekdaysAndWeekends` or `EachDay`; `Days` holds seven `{Start, End}` windows, Sunday first, used in `EachDay` mode; a window whose start equals its end means no daytime window; priorities are `Low`, `BelowNormal`, `Normal`, `AboveNormal`, `High` or `Realtime`; `WhenDayStarts` is `FinishCurrentFile` or `SuspendEncode`.
 - **QueueEtaFormat** is `"DateTime"` or `"Duration"` (see [Settings Reference](Settings-Reference)). **UpdateCheck.Channel** is `Stable` or `Beta` (Stable and beta).
+- **TmdbRename** is the built-in [TMDB renamer](Renaming-Files-with-TMDB): `Numbering` is `S00E00` (`S01E02`) or `SxE` (`1x02`). It uses the key in `Posters.TmdbApiKey`, so there is no second key. **HoldUnmatchedFiles** is the "Do not process unmatched files" switch.
 - **Posters.Source** is `Tmdb` or `Omdb`; **Size** is `Small`, `Medium` or `Large`.
 - Each entry in **Notifications.Channels** also carries its own `DigestDailyEnabled`, `DigestWeeklyEnabled`, `DigestDailyTime`, `DigestWeeklyTime` and `DigestWeeklyDay` (the same shape as the toast fields above), next to its `Type`, `Trigger` and `Settings`; they are added from the Notifications page, not edited by hand.
 - **HandBrake.PresetsPath** is no longer used while encoding (Compressarr uses its own profiles); it stays in the file only to find your old HandBrake `presets.json` for the one-time migration and as the Import dialog's default location.
