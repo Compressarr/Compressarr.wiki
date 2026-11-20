@@ -75,8 +75,8 @@ Each row shows:
 - A dropdown showing which preset will be used for that file. You can click it and pick a
   different preset just for that one file, without changing the Lane's overall default.
 - A **⋮** (three-dot) button opening a small menu with:
-  - **Match…** — only on an Unmatched file, and only with a TMDB key saved (Settings > Queue Posters). Opens a dialog that searches TMDB, so you can pick the right film or show and rename the file to it.
-  - **Fix match…** — only on a file that was renamed (by the TMDB renamer, a Match, or FileBot). The same dialog, starting from the file's original name; it can also **Restore original name**.
+  - **Match…** — on an Unmatched file, and only with a TMDB key saved (Settings > Queue Posters). Opens a dialog that searches TMDB, so you can pick the right film or show and rename the file to it.
+  - **Fix match…** — on every other waiting video (not a Videos-lane file), with the same TMDB key. For a file that was renamed (by the TMDB renamer, a Match, or FileBot) the dialog starts from the file's original name and can also **Restore original name**; for a file that was never renamed, or that you chose to Leave as is, it starts from the name it has now. Use it when a name looks right but is the wrong film or show.
   - **Leave as is** — only on an Unmatched file. Clears the badge without renaming (and releases a Held file). Works without a TMDB key.
   - **Skip** — leaves the file in the queue (dimmed, so you can still see it) but Compressarr will
     never actually compress it until you un-skip it from the same menu.
